@@ -39,22 +39,30 @@ jobs:
             echo "::notice::$tag existiert schon – kein neues Release. Für ein Release die Version erhöhen."
             exit 0
           fi
-          section() { awk -v v="## $VERSION" '$0==v{f=1;next} /^## /{f=0} f && /^- /' "$1"; }
+          # Hauptpunkte: „- “-Zeilen vor <details>. Fehlerbehebungen: der ganze <details>-Block (farbige Tabelle), unverändert
+          section() { awk -v v="## $VERSION" '$0==v{f=1;d=0;next} /^## /{f=0} f && /^<details>/{d=1} f && /^- / && !d' "$1"; }
+          fixblock() { awk -v v="## $VERSION" '$0==v{f=1;next} /^## /{f=0} f && /^<details>/{d=1} f && d {print} f && /^<\/details>/{d=0}' "$1"; }
           de=$(section CHANGELOG.md)
           en=$(section CHANGELOG.en.md)
-          if [ -z "$de" ] || [ "$(echo "$de" | wc -l)" != "$(echo "$en" | wc -l)" ]; then
+          defix=$(fixblock CHANGELOG.md)
+          enfix=$(fixblock CHANGELOG.en.md)
+          rows() { echo "$1" | grep -c '^| <' || true; }
+          if [ -z "$de" ] || [ "$(echo "$de" | wc -l)" != "$(echo "$en" | wc -l)" ] || [ "$(rows "$defix")" != "$(rows "$enfix")" ]; then
             echo "::error::$VERSION fehlt in CHANGELOG.md/CHANGELOG.en.md oder die Punkte passen nicht zusammen."
             exit 1
           fi
+          fixes() { if [ -n "$1" ]; then echo "$1"; echo; fi; }
           url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/main"
           img="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/docs/flags"
-          de_flag="<img src=\"$img/de.png\" height=\"14\" alt=\"\">"
-          gb_flag="<img src=\"$img/gb.png\" height=\"14\" alt=\"\">"
+          de_flag="<picture><img src=\"$img/de.png\" height=\"14\" alt=\"\"></picture>"
+          gb_flag="<picture><img src=\"$img/gb.png\" height=\"14\" alt=\"\"></picture>"
           {
             echo "### $de_flag Deutsch"; echo
             echo "$de"; echo
+            fixes "$defix"
             echo "### $gb_flag English"; echo
             echo "$en"; echo
+            fixes "$enfix"
             echo "---"; echo
             echo "$de_flag [Einrichtung]($url/README.md) · [Alle Änderungen]($url/CHANGELOG.md) &nbsp;·&nbsp; $gb_flag [Setup]($url/README.en.md) · [Changelog]($url/CHANGELOG.en.md)"
           } > notes.md
