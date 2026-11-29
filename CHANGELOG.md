@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/flags/de.png" height="14" alt=""> <b>Deutsch</b> &nbsp;·&nbsp; <img src="docs/flags/gb.png" height="14" alt=""> <a href="CHANGELOG.en.md">English</a>
+<picture><img src="docs/flags/de.png" height="14" alt=""></picture> <b>Deutsch</b> &nbsp;·&nbsp; <picture><img src="docs/flags/gb.png" height="14" alt=""></picture> <a href="CHANGELOG.en.md">English</a>
 
-<img src="docs/icon.png" width="72" alt="WiFi Disabler">
+<picture><img src="docs/icon.png" width="72" alt="WiFi Disabler"></picture>
 
 # Änderungen
 
