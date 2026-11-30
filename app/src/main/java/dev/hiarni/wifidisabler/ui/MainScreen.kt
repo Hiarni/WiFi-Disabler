@@ -58,6 +58,7 @@ data class MainActions(
     val onReliableModeChange: (Boolean) -> Unit = {},
     val onNotifyChange: (Boolean) -> Unit = {},
     val onAddNetwork: (String) -> Boolean = { true },
+    val onAddCurrentNetwork: (String) -> Unit = {},
     val onRemoveNetwork: (String) -> Unit = {},
     val onClearHistory: () -> Unit = {},
     val onGrantLocation: () -> Unit = {},
@@ -280,7 +281,7 @@ private fun NetworksCard(state: UiState, actions: MainActions) {
         val current = state.currentSsid
         if (current != null && current !in state.settings.blocked) {
             FilledTonalButton(
-                onClick = { actions.onAddNetwork(current) },
+                onClick = { actions.onAddCurrentNetwork(current) },
                 modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
             ) {
                 Icon(painterResource(R.drawable.ic_wifi), contentDescription = null, modifier = Modifier.size(18.dp))

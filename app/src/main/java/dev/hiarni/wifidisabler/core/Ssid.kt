@@ -5,13 +5,16 @@ object Ssid {
     /** Placeholder Android returns when the SSID is hidden from the app (e.g. no location access). */
     const val UNKNOWN = "<unknown ssid>"
 
+    /** Older Android versions return the bare hex prefix for hidden networks without a readable name. */
+    private const val EMPTY_HEX = "0x"
+
     /**
      * Converts [android.net.wifi.WifiInfo.getSSID] output into a plain network name.
      * UTF-8 names come wrapped in quotes; non-UTF-8 names come as raw hex (kept as-is).
      * Returns `null` when no usable name is available.
      */
     fun normalize(raw: String?): String? {
-        if (raw.isNullOrEmpty() || raw == UNKNOWN) return null
+        if (raw.isNullOrEmpty() || raw == UNKNOWN || raw == EMPTY_HEX) return null
         val name = if (raw.length >= 2 && raw.first() == '"' && raw.last() == '"') {
             raw.substring(1, raw.length - 1)
         } else {

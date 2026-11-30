@@ -17,6 +17,7 @@ class SsidTest {
         assertNull(Ssid.normalize(null))
         assertNull(Ssid.normalize(""))
         assertNull(Ssid.normalize("\"\""))
+        assertNull(Ssid.normalize("0x"))
     }
 
     @Test fun `keeps inner quotes and spaces`() = assertEquals(" a \"b\" ", Ssid.normalize("\" a \"b\" \""))

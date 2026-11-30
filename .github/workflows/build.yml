@@ -47,7 +47,8 @@ jobs:
           defix=$(fixblock CHANGELOG.md)
           enfix=$(fixblock CHANGELOG.en.md)
           rows() { echo "$1" | grep -c '^| <' || true; }
-          if [ -z "$de" ] || [ "$(echo "$de" | wc -l)" != "$(echo "$en" | wc -l)" ] || [ "$(rows "$defix")" != "$(rows "$enfix")" ]; then
+          # Eine Version darf auch nur Fehlerbehebungen haben (dann ohne Hauptpunkte).
+          if [ -z "$de$defix" ] || [ "$(echo "$de" | wc -l)" != "$(echo "$en" | wc -l)" ] || [ "$(rows "$defix")" != "$(rows "$enfix")" ]; then
             echo "::error::$VERSION fehlt in CHANGELOG.md/CHANGELOG.en.md oder die Punkte passen nicht zusammen."
             exit 1
           fi
@@ -58,10 +59,10 @@ jobs:
           gb_flag="<picture><img src=\"$img/gb.png\" height=\"14\" alt=\"\"></picture>"
           {
             echo "### $de_flag Deutsch"; echo
-            echo "$de"; echo
+            fixes "$de"
             fixes "$defix"
             echo "### $gb_flag English"; echo
-            echo "$en"; echo
+            fixes "$en"
             fixes "$enfix"
             echo "---"; echo
             echo "$de_flag [Einrichtung]($url/README.md) · [Alle Änderungen]($url/CHANGELOG.md) &nbsp;·&nbsp; $gb_flag [Setup]($url/README.en.md) · [Changelog]($url/CHANGELOG.en.md)"

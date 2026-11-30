@@ -4,17 +4,28 @@ import android.content.Context
 import dev.hiarni.wifidisabler.data.SettingsRepository
 import dev.hiarni.wifidisabler.service.GuardService
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 /** Central decision logic: is this a blocked network, and if so, switch Wi-Fi off. */
 object Guard {
     private const val SSID_RETRIES = 8
     private const val SSID_RETRY_DELAY_MS = 400L
 
+    /** Two reports in a row (e.g. re-registration plus a real connect) must not switch off and log twice. */
+    private val eventLock = Mutex()
+
+    /** Overlapping syncs could otherwise unregister after a newer sync registered (or the reverse). */
+    private val syncLock = Mutex()
+
     /** Called whenever the system reports an available Wi-Fi network. */
-    suspend fun onWifiAvailable(context: Context, wifiSwitch: WifiSwitch = LegacyWifiSwitch(context)) {
+    suspend fun onWifiAvailable(
+        context: Context,
+        wifiSwitch: WifiSwitch = LegacyWifiSwitch(context),
+    ) = eventLock.withLock {
         val repo = SettingsRepository.get(context)
         val settings = repo.snapshot()
-        if (!settings.isActive) return
+        if (!settings.isActive) return@withLock
 
         // Right after association the SSID can briefly be unavailable – retry for a few seconds.
         var ssid: String? = null
@@ -23,8 +34,10 @@ object Guard {
             if (ssid != null) return@repeat
             if (attempt < SSID_RETRIES - 1) delay(SSID_RETRY_DELAY_MS)
         }
-        val name = ssid ?: return
-        if (!Ssid.isBlocked(name, settings.blocked)) return
+        val name = ssid ?: return@withLock
+        if (!Ssid.isBlocked(name, settings.blocked)) return@withLock
+        // Already switched off by a previous report – nothing to do, nothing to log.
+        if (!WifiReader.isWifiEnabled(context)) return@withLock
 
         val success = wifiSwitch.disable()
         repo.addEvent(GuardEvent(System.currentTimeMillis(), name, success))
@@ -35,7 +48,7 @@ object Guard {
      * Brings system registrations in line with the stored settings. Idempotent.
      * @param force see [NetworkWatcher.register]; `false` only for plain process starts.
      */
-    suspend fun sync(context: Context, force: Boolean = true) {
+    suspend fun sync(context: Context, force: Boolean = true) = syncLock.withLock {
         val settings = SettingsRepository.get(context).snapshot()
         if (settings.isActive) NetworkWatcher.register(context, force) else NetworkWatcher.unregister(context)
         if (settings.isActive && settings.reliableMode) GuardService.start(context) else GuardService.stop(context)
