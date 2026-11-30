@@ -12,6 +12,28 @@
 
 </div>
 
+## 1.1.2
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/WiFi-Disabler@main/docs/badges/fix-en-10.svg" alt="10 bug fixes – Show list"></picture></summary>
+
+<br>
+
+| Area | What is better now |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Detection-3B82F6?style=flat-square" alt="Detection"></picture> | A network name read once is no longer lost to a later failed read, so Wi-Fi is still switched off |
+| <picture><img src="https://img.shields.io/badge/Setup-F59E0B?style=flat-square" alt="Setup"></picture> | On Android 13+, the app asks for notifications in time, so reports about failed switch-offs arrive |
+| <picture><img src="https://img.shields.io/badge/Networks-EC4899?style=flat-square" alt="Networks"></picture> | Names too long because of accented letters or emoji are caught when typed instead of silently never matching |
+| <picture><img src="https://img.shields.io/badge/Networks-EC4899?style=flat-square" alt="Networks"></picture> | The first network on the list starts the guard; a leftover pause no longer sticks |
+| <picture><img src="https://img.shields.io/badge/Controls-8B5CF6?style=flat-square" alt="Controls"></picture> | Without networks, the guard can no longer be paused by accident on the start screen |
+| <picture><img src="https://img.shields.io/badge/Controls-8B5CF6?style=flat-square" alt="Controls"></picture> | The keyboard no longer covers the network name field |
+| <picture><img src="https://img.shields.io/badge/Controls-8B5CF6?style=flat-square" alt="Controls"></picture> | In landscape, nothing sits under the camera cutout anymore |
+| <picture><img src="https://img.shields.io/badge/Tile-14B8A6?style=flat-square" alt="Tile"></picture> | On the lock screen, the tile without networks opens the app after unlocking instead of invisibly behind it |
+| <picture><img src="https://img.shields.io/badge/Tile-14B8A6?style=flat-square" alt="Tile"></picture> | A tap right after opening Quick Settings no longer pauses the guard without networks |
+| <picture><img src="https://img.shields.io/badge/Minor-64748B?style=flat-square" alt="Minor"></picture> | The log shows all 20 stored switch-offs instead of only the last 8 |
+
+</details>
+
 ## 1.1.1
 
 <details>

@@ -63,8 +63,11 @@ class SettingsRepository(context: Context) {
     suspend fun setNotifyOnDisable(value: Boolean) = store.edit { it[Keys.notify] = value }
     suspend fun dismissReliabilityHint() = store.edit { it[Keys.hintDismissed] = true }
 
+    /** The first network starts the guard: an empty list has nothing to pause, so a leftover pause is dropped. */
     suspend fun addBlocked(ssid: String) = store.edit {
-        it[Keys.blocked] = (it[Keys.blocked] ?: emptySet()) + ssid
+        val current = it[Keys.blocked] ?: emptySet()
+        if (current.isEmpty()) it[Keys.enabled] = true
+        it[Keys.blocked] = current + ssid
     }
 
     suspend fun removeBlocked(ssid: String) = store.edit {

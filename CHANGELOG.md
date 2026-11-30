@@ -12,6 +12,28 @@
 
 </div>
 
+## 1.1.2
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/WiFi-Disabler@main/docs/badges/fix-de-10.svg" alt="10 Fehlerbehebungen – Liste anzeigen"></picture></summary>
+
+<br>
+
+| Bereich | Was jetzt besser ist |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Erkennung-3B82F6?style=flat-square" alt="Erkennung"></picture> | Ein einmal gelesener Netzwerkname geht durch einen späteren Fehlversuch nicht mehr verloren, WLAN wird trotzdem ausgeschaltet |
+| <picture><img src="https://img.shields.io/badge/Einrichtung-F59E0B?style=flat-square" alt="Einrichtung"></picture> | Ab Android 13 fragt die App rechtzeitig nach Benachrichtigungen, damit Meldungen über fehlgeschlagenes Abschalten ankommen |
+| <picture><img src="https://img.shields.io/badge/Netzwerke-EC4899?style=flat-square" alt="Netzwerke"></picture> | Zu lange Namen mit Umlauten oder Emojis werden beim Eintippen erkannt, statt still nie zu passen |
+| <picture><img src="https://img.shields.io/badge/Netzwerke-EC4899?style=flat-square" alt="Netzwerke"></picture> | Das erste Netz in der Liste startet die Überwachung, eine alte Pause bleibt nicht hängen |
+| <picture><img src="https://img.shields.io/badge/Bedienung-8B5CF6?style=flat-square" alt="Bedienung"></picture> | Ohne Netze lässt sich die Überwachung auf der Startseite nicht mehr versehentlich pausieren |
+| <picture><img src="https://img.shields.io/badge/Bedienung-8B5CF6?style=flat-square" alt="Bedienung"></picture> | Die Tastatur verdeckt das Feld für den Netzwerknamen nicht mehr |
+| <picture><img src="https://img.shields.io/badge/Bedienung-8B5CF6?style=flat-square" alt="Bedienung"></picture> | Im Querformat liegt nichts mehr unter der Kamera-Aussparung |
+| <picture><img src="https://img.shields.io/badge/Kachel-14B8A6?style=flat-square" alt="Kachel"></picture> | Auf dem Sperrbildschirm öffnet die Kachel ohne Netze die App nach dem Entsperren, statt unsichtbar dahinter |
+| <picture><img src="https://img.shields.io/badge/Kachel-14B8A6?style=flat-square" alt="Kachel"></picture> | Ein Tipp direkt nach dem Öffnen der Schnelleinstellungen pausiert ohne Netze nicht mehr |
+| <picture><img src="https://img.shields.io/badge/Kleinigkeiten-64748B?style=flat-square" alt="Kleinigkeiten"></picture> | Das Protokoll zeigt alle 20 gespeicherten Abschaltungen statt nur der letzten 8 |
+
+</details>
+
 ## 1.1.1
 
 <details>

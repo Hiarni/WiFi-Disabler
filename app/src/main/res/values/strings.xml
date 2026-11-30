@@ -37,7 +37,7 @@
     <string name="networks_desc">WLAN wird ausgeschaltet, sobald sich das Gerät mit einem dieser Netzwerke verbindet.</string>
     <string name="networks_add_current">„%1$s“ hinzufügen</string>
     <string name="networks_input_label">Netzwerkname (SSID)</string>
-    <string name="networks_input_invalid">Kein gültiger Netzwerkname (max. 32 Zeichen).</string>
+    <string name="networks_input_invalid">Kein gültiger Netzwerkname (höchstens 32 Zeichen, Umlaute zählen doppelt).</string>
     <string name="networks_empty">Keine Netzwerke hinzugefügt.</string>
     <plurals name="networks_count">
         <item quantity="one">%d Netzwerk</item>

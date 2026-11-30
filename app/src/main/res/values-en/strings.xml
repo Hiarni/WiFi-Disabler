@@ -36,7 +36,7 @@
     <string name="networks_desc">Wi-Fi is switched off as soon as the device connects to one of these networks.</string>
     <string name="networks_add_current">Add “%1$s”</string>
     <string name="networks_input_label">Network name (SSID)</string>
-    <string name="networks_input_invalid">Not a valid network name (max. 32 characters).</string>
+    <string name="networks_input_invalid">Not a valid network name (max. 32 characters, accented letters count double).</string>
     <string name="networks_empty">No networks added.</string>
     <plurals name="networks_count">
         <item quantity="one">%d network</item>

@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/flags/de.png" height="14" alt=""> <b>Deutsch</b> &nbsp;·&nbsp; <img src="docs/flags/gb.png" height="14" alt=""> <a href="README.en.md">English</a>
+<picture><img src="docs/flags/de.png" height="14" alt=""></picture> <b>Deutsch</b> &nbsp;·&nbsp; <picture><img src="docs/flags/gb.png" height="14" alt=""></picture> <a href="README.en.md">English</a>
 
-<img src="docs/icon.png" width="112" alt="WiFi Disabler">
+<picture><img src="docs/icon.png" width="112" alt="WiFi Disabler"></picture>
 
 # WiFi Disabler
 
@@ -29,6 +29,8 @@ Play Protect warnt dabei, die App sei für eine ältere Android-Version gebaut. 
 1. **Netz hinzufügen:** Während der Verbindung *„…“ hinzufügen* tippen oder den Namen (SSID) eintippen.
 2. **Standort › Immer zulassen:** Android verrät WLAN-Namen nur Apps mit Standortzugriff, auch im Hintergrund.
 3. **Standort eingeschaltet lassen:** Ist er aus, verbirgt Android Netzwerknamen vor allen Apps.
+4. **Benachrichtigungen erlauben** (ab Android 13): Android fragt danach, sobald das erste Netz in der Liste steht.
+   Nur so erfährst du, wenn WLAN einmal nicht ausgeschaltet werden konnte.
 
 Fertig. Die App zeigt nur Schritte an, die noch fehlen. Laufen muss sie dafür nicht: Android weckt sie, sobald
 sich das Gerät mit einem WLAN verbindet.
@@ -36,8 +38,8 @@ sich das Gerät mit einem WLAN verbindet.
 ### Wenn das System die App beendet
 
 - **Akku › Nicht eingeschränkt:** Die App zeigt diesen Schritt an, solange er fehlt.
-- **Autostart:** Gibt es nur bei Xiaomi, Huawei, Honor, Oppo, Realme, OnePlus, Vivo, Meizu, Tecno und Infinix. Die
-  App öffnet dort direkt die passende Seite. Samsung, Pixel, Motorola und Co. haben diese Einstellung nicht und
+- **Autostart:** Gibt es nur bei Xiaomi (auch Redmi, POCO), Huawei, Honor, Oppo, Realme, OnePlus, Vivo (auch iQOO),
+  Meizu, Tecno, Infinix und itel. Die App öffnet dort direkt die passende Seite. Samsung, Pixel, Motorola und Co. haben diese Einstellung nicht und
   brauchen sie auch nicht. Bei Samsung die App aber nicht unter *Akku › Hintergrundnutzungslimits* als ruhend führen.
 - **Aufräumen und *Beenden erzwingen*:** Speicher-Booster, Reinigungs-Apps und *Beenden erzwingen* in der App-Info
   stoppen die App komplett. Android löscht dabei auch die WLAN-Überwachung, und keine App darf sich danach selbst
@@ -60,7 +62,7 @@ Gerätespezifische Anleitungen gibt es auf [dontkillmyapp.com](https://dontkillm
 | **Netzwerkliste** | Aktuelles Netz mit einem Tipp hinzufügen oder SSID eintippen |
 | **Unauffällig** | Keine Dauerbenachrichtigung, keine Rückfragen nach der Einrichtung |
 | **Zuverlässiger Modus** | Optionaler stiller Hintergrunddienst für Systeme, die Apps beenden |
-| **Kachel** | In den Schnelleinstellungen pausieren und fortsetzen |
+| **Kachel** | In den Schnelleinstellungen pausieren und fortsetzen, ohne Netze öffnet sie die App |
 | **Protokoll** | Die letzten 20 Abschaltungen, nur lokal |
 | **Sprache** | Deutsch oder Englisch, wie das System |
 
@@ -86,9 +88,13 @@ Ist die Gerätesicherung von Android aktiv, kann das System die Einstellungen da
 
 ## Bauen
 
+Mit JDK 17 und Android SDK:
+
 ```sh
-./gradlew assembleRelease
+./gradlew testDebugUnitTest lintRelease assembleRelease
 ```
+
+Die Screenshots oben entstehen ohne Emulator aus den Tests: `./gradlew recordRoborazziDebug`.
 
 Jeder Push auf `main` baut die APK und veröffentlicht sie als Release.
 

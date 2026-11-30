@@ -23,16 +23,19 @@ object Ssid {
         return name.ifEmpty { null }
     }
 
-    /** Cleans up a name typed by the user. Returns `null` if nothing usable is left. */
+    /** Cleans up a name typed by the user. Returns `null` if nothing usable is left or it is too long. */
     fun fromUserInput(input: String): String? {
         val trimmed = input.trim()
-        return normalize(trimmed)?.takeIf { it.length <= MAX_LENGTH_CHARS }
+        return normalize(trimmed)?.takeIf { it.toByteArray(Charsets.UTF_8).size <= MAX_LENGTH_BYTES }
     }
 
     /** SSIDs are case-sensitive, so matching is exact. */
     fun isBlocked(ssid: String?, blocked: Collection<String>): Boolean =
         ssid != null && ssid in blocked
 
-    /** 32 bytes per IEEE 802.11; generous upper bound for multi-byte characters. */
-    private const val MAX_LENGTH_CHARS = 32
+    /**
+     * 32 bytes per IEEE 802.11. Umlauts take two bytes, emoji four – counting characters would accept
+     * names no network can have, which then silently never match.
+     */
+    private const val MAX_LENGTH_BYTES = 32
 }
