@@ -17,9 +17,15 @@ object WifiReader {
 
     @Suppress("DEPRECATION")
     fun isWifiConnected(context: Context): Boolean {
-        val cm = context.getSystemService(ConnectivityManager::class.java) ?: return false
+        val cm = context.applicationContext.getSystemService(ConnectivityManager::class.java) ?: return false
         return cm.allNetworks.any { network ->
             cm.getNetworkCapabilities(network)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true
         }
+    }
+
+    /** `false` while Wi-Fi is off or already switching off. */
+    fun isWifiEnabled(context: Context): Boolean {
+        val wifi = context.applicationContext.getSystemService(WifiManager::class.java) ?: return false
+        return wifi.wifiState == WifiManager.WIFI_STATE_ENABLED
     }
 }

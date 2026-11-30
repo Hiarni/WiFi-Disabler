@@ -12,6 +12,31 @@
 
 </div>
 
+## 1.1.1
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/WiFi-Disabler@main/docs/badges/fix-de-13.svg" alt="13 Fehlerbehebungen – Liste anzeigen"></picture></summary>
+
+<br>
+
+| Bereich | Was jetzt besser ist |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Erkennung-3B82F6?style=flat-square" alt="Erkennung"></picture> | Meldet Android ein Netz zweimal kurz hintereinander, wird WLAN nur einmal ausgeschaltet und nur einmal protokolliert |
+| <picture><img src="https://img.shields.io/badge/Erkennung-3B82F6?style=flat-square" alt="Erkennung"></picture> | Mehrere Änderungen kurz hintereinander bringen die Überwachung nicht mehr durcheinander |
+| <picture><img src="https://img.shields.io/badge/Erkennung-3B82F6?style=flat-square" alt="Erkennung"></picture> | Wer die App direkt nach einer Änderung schließt, verliert die Überwachung nicht mehr |
+| <picture><img src="https://img.shields.io/badge/Erkennung-3B82F6?style=flat-square" alt="Erkennung"></picture> | Eine beschädigte Einstellungsdatei lässt die App nicht mehr bei jedem Start abstürzen |
+| <picture><img src="https://img.shields.io/badge/Einrichtung-F59E0B?style=flat-square" alt="Einrichtung"></picture> | Ungefährer Standort reicht: Der Schritt bleibt nicht mehr offen, wenn „Genauer Standort“ aus ist |
+| <picture><img src="https://img.shields.io/badge/Einrichtung-F59E0B?style=flat-square" alt="Einrichtung"></picture> | Nach dem Erlauben öffnet sich zuverlässig die Seite für „Immer zulassen“ |
+| <picture><img src="https://img.shields.io/badge/Einrichtung-F59E0B?style=flat-square" alt="Einrichtung"></picture> | Wurde der Standortzugriff dauerhaft abgelehnt, öffnet „Erlauben“ die App-Einstellungen, statt nichts zu tun |
+| <picture><img src="https://img.shields.io/badge/Netzwerke-EC4899?style=flat-square" alt="Netzwerke"></picture> | „… hinzufügen“ übernimmt den Namen genau, auch mit Leerzeichen am Rand oder Sonderzeichen |
+| <picture><img src="https://img.shields.io/badge/Netzwerke-EC4899?style=flat-square" alt="Netzwerke"></picture> | Ein neu verbundenes Netz und Änderungen am Standort erscheinen sofort, ohne die App neu zu öffnen |
+| <picture><img src="https://img.shields.io/badge/Netzwerke-EC4899?style=flat-square" alt="Netzwerke"></picture> | Versteckte Netze ohne Namen erscheinen auf älteren Android-Versionen nicht mehr als „0x“ |
+| <picture><img src="https://img.shields.io/badge/Kachel-14B8A6?style=flat-square" alt="Kachel"></picture> | Ohne Netze öffnet die Kachel die App, statt die Überwachung unbemerkt zu pausieren |
+| <picture><img src="https://img.shields.io/badge/Kachel-14B8A6?style=flat-square" alt="Kachel"></picture> | Pausieren und Fortsetzen wirkt auch, wenn die Schnelleinstellungen sofort geschlossen werden |
+| <picture><img src="https://img.shields.io/badge/Kleinigkeiten-64748B?style=flat-square" alt="Kleinigkeiten"></picture> | Beim Öffnen blitzt nicht mehr kurz „Noch keine Netzwerke“ auf |
+
+</details>
+
 ## 1.1.0
 
 - „Autostart erlauben“ nur noch auf Geräten, die diese Einstellung haben, und öffnet direkt die passende Seite

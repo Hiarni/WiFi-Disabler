@@ -25,17 +25,20 @@ data class SetupState(
             fun granted(p: String) =
                 ContextCompat.checkSelfPermission(context, p) == PackageManager.PERMISSION_GRANTED
 
-            val fine = granted(Manifest.permission.ACCESS_FINE_LOCATION)
+            // targetSdk 28: approximate location is enough to read the SSID, so a user who switched off
+            // "precise location" (Android 12+) must not be asked again and again.
+            val location = granted(Manifest.permission.ACCESS_FINE_LOCATION) ||
+                granted(Manifest.permission.ACCESS_COARSE_LOCATION)
             val background = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 granted(Manifest.permission.ACCESS_BACKGROUND_LOCATION)
             } else {
-                fine
+                location
             }
             val lm = context.getSystemService(LocationManager::class.java)
             val pm = context.getSystemService(PowerManager::class.java)
             return SetupState(
-                locationGranted = fine,
-                backgroundLocationGranted = fine && background,
+                locationGranted = location,
+                backgroundLocationGranted = location && background,
                 locationServiceOn = lm != null && LocationManagerCompat.isLocationEnabled(lm),
                 batteryUnrestricted = pm?.isIgnoringBatteryOptimizations(context.packageName) == true,
             )
