@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import dev.hiarni.wifidisabler.BuildConfigInfo
 import dev.hiarni.wifidisabler.WifiDisablerApp
 import dev.hiarni.wifidisabler.core.Guard
+import dev.hiarni.wifidisabler.core.Notifier
 import dev.hiarni.wifidisabler.core.SetupState
 import dev.hiarni.wifidisabler.core.Ssid
 import dev.hiarni.wifidisabler.core.Vendor
@@ -41,16 +42,27 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val currentSsid = MutableStateFlow<String?>(null)
     private var ssidJob: Job? = null
 
+    // Fixed for the process lifetime – not worth a package manager call on every settings change.
+    private val hasAutostart = Vendor.hasAutostart()
+    private val versionName = BuildConfigInfo.versionName(app)
+
     val state: StateFlow<UiState> = combine(repo.settings, setup, currentSsid) { s, setupState, ssid ->
         UiState(
             settings = s,
             setup = setupState,
             currentSsid = ssid,
-            hasAutostart = Vendor.hasAutostart(),
-            versionName = BuildConfigInfo.versionName(app),
+            hasAutostart = hasAutostart,
+            versionName = versionName,
             loaded = true,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), UiState())
+
+    init {
+        // Existing lists from older versions: let Android ask for notifications while the app is on screen.
+        viewModelScope.launch {
+            if (repo.snapshot().blocked.isNotEmpty()) Notifier.ensureEventChannel(app)
+        }
+    }
 
     /** Re-reads system state (permissions, location toggle, current network). Main thread only. */
     fun refresh() {
@@ -84,7 +96,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     fun setReliableMode(value: Boolean) = mutate { setReliableMode(value) }
 
     // These don't affect the watcher; a sync would only make the system report the current network again.
-    fun setNotifyOnDisable(value: Boolean) = mutate(syncWatcher = false) { setNotifyOnDisable(value) }
+    fun setNotifyOnDisable(value: Boolean) {
+        if (value) Notifier.ensureEventChannel(getApplication())
+        mutate(syncWatcher = false) { setNotifyOnDisable(value) }
+    }
     fun dismissReliabilityHint() = mutate(syncWatcher = false) { dismissReliabilityHint() }
     fun clearEvents() = mutate(syncWatcher = false) { clearEvents() }
 
@@ -93,7 +108,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     /** @return false if the input was not a valid network name. */
     fun addNetwork(input: String): Boolean {
         val ssid = Ssid.fromUserInput(input) ?: return false
-        mutate { addBlocked(ssid) }
+        block(ssid)
         return true
     }
 
@@ -101,7 +116,13 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
      * Adds the connected network exactly as Android reports it – no trimming or length check,
      * otherwise names with outer spaces or non-UTF-8 (hex) names would never match.
      */
-    fun addCurrentNetwork(ssid: String) = mutate { addBlocked(ssid) }
+    fun addCurrentNetwork(ssid: String) = block(ssid)
+
+    private fun block(ssid: String) {
+        // Failed switch-offs are always reported – make sure Android can ask for notifications now, on screen.
+        Notifier.ensureEventChannel(getApplication())
+        mutate { addBlocked(ssid) }
+    }
 
     private companion object {
         const val SSID_RETRIES = 6

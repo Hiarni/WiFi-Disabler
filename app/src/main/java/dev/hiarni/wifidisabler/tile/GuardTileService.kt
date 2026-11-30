@@ -22,9 +22,6 @@ import kotlinx.coroutines.withContext
 class GuardTileService : TileService() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
-    /** Last rendered state; without networks a tap opens the app instead of silently pausing it. */
-    @Volatile private var noNetworks = false
-
     override fun onStartListening() {
         super.onStartListening()
         scope.launch { render(SettingsRepository.get(this@GuardTileService).snapshot()) }
@@ -32,14 +29,19 @@ class GuardTileService : TileService() {
 
     override fun onClick() {
         super.onClick()
-        if (noNetworks) {
-            openApp()
-            return
-        }
         // Process-wide scope: closing the panel right after the tap destroys this service, but the
         // watcher must still be re-armed or released.
         (application as WifiDisablerApp).appScope.launch {
             val repo = SettingsRepository.get(this@GuardTileService)
+            // Decided on the stored list, not on the last rendering: a tap right after opening the panel
+            // may come before the first render and would otherwise pause the guard without networks.
+            if (repo.snapshot().blocked.isEmpty()) {
+                withContext(Dispatchers.Main) {
+                    // On the lock screen the app would open behind it, unseen – unlock first.
+                    runCatching { if (isLocked) unlockAndRun(::openApp) else openApp() }
+                }
+                return@launch
+            }
             repo.setEnabled(!repo.snapshot().enabled)
             Guard.sync(this@GuardTileService)
             render(repo.snapshot())
@@ -55,7 +57,6 @@ class GuardTileService : TileService() {
     }
 
     private suspend fun render(settings: Settings) = withContext(Dispatchers.Main) {
-        noNetworks = settings.blocked.isEmpty()
         val tile = qsTile ?: return@withContext
         tile.state = if (settings.isActive) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
         tile.label = getString(R.string.app_name)

@@ -27,14 +27,7 @@ object Guard {
         val settings = repo.snapshot()
         if (!settings.isActive) return@withLock
 
-        // Right after association the SSID can briefly be unavailable – retry for a few seconds.
-        var ssid: String? = null
-        repeat(SSID_RETRIES) { attempt ->
-            ssid = WifiReader.currentSsid(context)
-            if (ssid != null) return@repeat
-            if (attempt < SSID_RETRIES - 1) delay(SSID_RETRY_DELAY_MS)
-        }
-        val name = ssid ?: return@withLock
+        val name = readSsid(context) ?: return@withLock
         if (!Ssid.isBlocked(name, settings.blocked)) return@withLock
         // Already switched off by a previous report – nothing to do, nothing to log.
         if (!WifiReader.isWifiEnabled(context)) return@withLock
@@ -42,6 +35,21 @@ object Guard {
         val success = wifiSwitch.disable()
         repo.addEvent(GuardEvent(System.currentTimeMillis(), name, success))
         if (settings.notifyOnDisable || !success) Notifier.showDisabled(context, name, success)
+    }
+
+    /**
+     * Right after association the SSID can briefly be unavailable – retry for a few seconds.
+     * Stops at the first readable name, so a later failed read cannot discard it again.
+     */
+    internal suspend fun readSsid(
+        context: Context,
+        read: (Context) -> String? = WifiReader::currentSsid,
+    ): String? {
+        for (attempt in 1..SSID_RETRIES) {
+            read(context)?.let { return it }
+            if (attempt < SSID_RETRIES) delay(SSID_RETRY_DELAY_MS)
+        }
+        return null
     }
 
     /**

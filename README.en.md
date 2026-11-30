@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/flags/de.png" height="14" alt=""> <a href="README.md">Deutsch</a> &nbsp;·&nbsp; <img src="docs/flags/gb.png" height="14" alt=""> <b>English</b>
+<picture><img src="docs/flags/de.png" height="14" alt=""></picture> <a href="README.md">Deutsch</a> &nbsp;·&nbsp; <picture><img src="docs/flags/gb.png" height="14" alt=""></picture> <b>English</b>
 
-<img src="docs/icon.png" width="112" alt="WiFi Disabler">
+<picture><img src="docs/icon.png" width="112" alt="WiFi Disabler"></picture>
 
 # WiFi Disabler
 
@@ -29,6 +29,8 @@ will warn that the app was built for an older version of Android. That is intend
 1. **Add a network:** tap *Add “…”* while connected, or type its name (SSID).
 2. **Location › Allow all the time:** Android only reveals Wi-Fi names to apps with location access, also in the background.
 3. **Keep location turned on:** with location off, Android hides network names from every app.
+4. **Allow notifications** (Android 13+): Android asks as soon as the first network is on the list. It's the only
+   way to learn when Wi-Fi could not be switched off.
 
 That's it. The app only shows steps that are still missing. It doesn't have to keep running: Android wakes it as
 soon as the device joins a Wi-Fi network.
@@ -36,8 +38,8 @@ soon as the device joins a Wi-Fi network.
 ### If the system stops the app
 
 - **Battery › Unrestricted:** the app shows this step while it is missing.
-- **Autostart:** only exists on Xiaomi, Huawei, Honor, Oppo, Realme, OnePlus, Vivo, Meizu, Tecno and Infinix, where
-  the app opens the right page directly. Samsung, Pixel, Motorola and others don't have this setting and don't need
+- **Autostart:** only exists on Xiaomi (including Redmi, POCO), Huawei, Honor, Oppo, Realme, OnePlus, Vivo (including
+  iQOO), Meizu, Tecno, Infinix and itel, where the app opens the right page directly. Samsung, Pixel, Motorola and others don't have this setting and don't need
   it. On Samsung, just don't list the app as sleeping under *Battery › Background usage limits*.
 - **Cleaning and *Force stop*:** memory boosters, cleaner apps and *Force stop* in the app info stop the app
   completely. Android also drops the Wi-Fi watch, and no app may restart itself after that. WiFi Disabler stays off
@@ -58,7 +60,7 @@ Device-specific guides are on [dontkillmyapp.com](https://dontkillmyapp.com).
 | **Network list** | Add the current network with one tap or type an SSID |
 | **Unobtrusive** | No permanent notification, no questions after setup |
 | **Reliable mode** | Optional silent background service for systems that stop apps |
-| **Tile** | Pause and resume from Quick Settings |
+| **Tile** | Pause and resume from Quick Settings; without networks it opens the app |
 | **Log** | The last 20 switch-offs, stored locally only |
 | **Language** | German or English, following the system |
 
@@ -83,9 +85,13 @@ is enabled, the system may include the settings in it.
 
 ## Build
 
+With JDK 17 and the Android SDK:
+
 ```sh
-./gradlew assembleRelease
+./gradlew testDebugUnitTest lintRelease assembleRelease
 ```
+
+The screenshots above are rendered from the tests, without an emulator: `./gradlew recordRoborazziDebug`.
 
 Every push to `main` builds the APK and publishes it as a release.
 

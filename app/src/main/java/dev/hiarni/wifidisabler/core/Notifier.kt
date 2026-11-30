@@ -34,7 +34,12 @@ object Notifier {
         )
     }
 
-    private fun ensureEventChannel(context: Context) {
+    /**
+     * Android 13+ asks a targetSdk-28 app for notification access only when it creates its first channel
+     * while on screen. Created from the background, the prompt never shows and even failure reports stay
+     * hidden – so the UI calls this as soon as notifications can occur (first network, option switched on).
+     */
+    fun ensureEventChannel(context: Context) {
         manager(context)?.createNotificationChannel(
             NotificationChannel(
                 CHANNEL_EVENTS,

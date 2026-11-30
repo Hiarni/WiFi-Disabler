@@ -5,6 +5,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,6 +49,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -82,10 +91,17 @@ fun MainScreen(state: UiState, actions: MainActions, modifier: Modifier = Modifi
                 scrollBehavior = scrollBehavior,
             )
         },
+        // Edge-to-edge: keep clear of a side camera cutout in landscape.
+        contentWindowInsets = WindowInsets.systemBars.union(WindowInsets.displayCutout),
     ) { padding ->
+        val direction = LocalLayoutDirection.current
         LazyColumn(
+            // The keyboard does not resize an edge-to-edge window – shrink the list so the
+            // name field can scroll above it.
+            modifier = Modifier.consumeWindowInsets(padding).imePadding(),
             contentPadding = PaddingValues(
-                start = 16.dp, end = 16.dp,
+                start = padding.calculateStartPadding(direction) + 16.dp,
+                end = padding.calculateEndPadding(direction) + 16.dp,
                 top = padding.calculateTopPadding() + 4.dp,
                 bottom = padding.calculateBottomPadding() + 24.dp,
             ),
@@ -125,10 +141,19 @@ private fun StatusCard(state: UiState, actions: MainActions) {
         colors = CardDefaults.cardColors(containerColor = container, contentColor = content),
         modifier = Modifier.fillMaxWidth(),
     ) {
+        // Without networks there is nothing to pause: a tap would only switch it off unnoticed,
+        // and the first added network would then stay paused.
+        val canToggle = status != Status.Empty
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
-                .toggleable(value = s.enabled, role = Role.Switch, onValueChange = actions.onEnabledChange)
+                .then(
+                    if (canToggle) {
+                        Modifier.toggleable(value = s.enabled, role = Role.Switch, onValueChange = actions.onEnabledChange)
+                    } else {
+                        Modifier
+                    },
+                )
                 .padding(20.dp),
         ) {
             Surface(shape = CircleShape, color = content.copy(alpha = 0.12f), contentColor = content) {
@@ -165,8 +190,10 @@ private fun StatusCard(state: UiState, actions: MainActions) {
                     color = content.copy(alpha = 0.8f),
                 )
             }
-            Spacer(Modifier.width(12.dp))
-            Switch(checked = s.enabled, onCheckedChange = null)
+            if (canToggle) {
+                Spacer(Modifier.width(12.dp))
+                Switch(checked = s.enabled, onCheckedChange = null)
+            }
         }
     }
 }
@@ -413,7 +440,8 @@ private fun HistoryCard(events: List<GuardEvent>, actions: MainActions) {
         title = stringResource(R.string.history_title),
         trailing = { TextButton(onClick = actions.onClearHistory) { Text(stringResource(R.string.action_clear)) } },
     ) {
-        events.take(VISIBLE_EVENTS).forEach { e ->
+        // All stored entries (at most GuardEvent.MAX_ENTRIES), as the README promises.
+        events.forEach { e ->
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 4.dp)) {
                 Surface(
                     shape = CircleShape,
@@ -441,8 +469,6 @@ private fun HistoryCard(events: List<GuardEvent>, actions: MainActions) {
         }
     }
 }
-
-private const val VISIBLE_EVENTS = 8
 
 // ---------------------------------------------------------------- shared
 

@@ -29,6 +29,13 @@ class SsidTest {
         assertEquals("x".repeat(32), Ssid.fromUserInput("x".repeat(32)))
     }
 
+    @Test fun `length limit counts bytes like the 802_11 standard`() {
+        assertEquals("ä".repeat(16), Ssid.fromUserInput("ä".repeat(16)))
+        assertNull(Ssid.fromUserInput("ä".repeat(17)))
+        // 9 emoji = 18 chars but 36 bytes
+        assertNull(Ssid.fromUserInput("📶".repeat(9)))
+    }
+
     @Test fun `matching is exact and case-sensitive`() {
         val blocked = setOf("Office", "Car")
         assertTrue(Ssid.isBlocked("Office", blocked))
