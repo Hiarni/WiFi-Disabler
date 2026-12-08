@@ -9,3 +9,7 @@ updates:
       interval: monthly
     commit-message:
       prefix: "Actions"
+    ignore:
+      # Ab v6 gelten für das Caching neue Nutzungsbedingungen von Gradle – bewusst bei v5 bleiben.
+      - dependency-name: gradle/actions
+        update-types: ["version-update:semver-major"]
