@@ -15,19 +15,35 @@ class GuardService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        // Android crashes the app if a service started this way stops before startForeground().
         startForeground(Notifier.ID_SERVICE, Notifier.serviceNotification(this))
+        foreground = true
+        // A stop() that came too early is carried out here. After a sticky restart `wanted` is false too;
+        // the app start that comes with it (Guard.sync) starts the service again if it is still wanted.
+        if (!wanted) stopSelf(startId) // with the id: a start() that is already on its way wins
         return START_STICKY
     }
 
+    override fun onDestroy() {
+        foreground = false
+        super.onDestroy()
+    }
+
     companion object {
+        @Volatile private var wanted = false
+        @Volatile private var foreground = false
+
         fun start(context: Context) {
+            wanted = true
             runCatching {
                 context.startForegroundService(Intent(context, GuardService::class.java))
             }
         }
 
         fun stop(context: Context) {
-            context.stopService(Intent(context, GuardService::class.java))
+            wanted = false
+            // Not yet in the foreground: stopping now would crash; onStartCommand stops it instead.
+            if (foreground) context.stopService(Intent(context, GuardService::class.java))
         }
     }
 }

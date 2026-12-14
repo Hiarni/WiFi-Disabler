@@ -1,5 +1,6 @@
 // Rendert die SVG-Grafiken aus docs/src als PNG (Playwright Chromium).
 // Usage: node scripts/render-assets.js
+// Needs Playwright (not part of the repo): npm i --no-save playwright && npx playwright install chromium
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');

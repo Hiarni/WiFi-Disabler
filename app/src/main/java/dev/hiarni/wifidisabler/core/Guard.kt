@@ -22,12 +22,18 @@ object Guard {
     suspend fun onWifiAvailable(
         context: Context,
         wifiSwitch: WifiSwitch = LegacyWifiSwitch(context),
+        read: (Context) -> String? = WifiReader::currentSsid,
     ) = eventLock.withLock {
         val repo = SettingsRepository.get(context)
         val settings = repo.snapshot()
         if (!settings.isActive) return@withLock
 
-        val name = readSsid(context) ?: return@withLock
+        val name = readSsid(context, read)
+        if (name == null) {
+            // Connected, but Android hides the name: the guard cannot protect – "errors are always reported".
+            if (WifiReader.isWifiConnected(context)) Notifier.showUnreadable(context)
+            return@withLock
+        }
         if (!Ssid.isBlocked(name, settings.blocked)) return@withLock
         // Already switched off by a previous report – nothing to do, nothing to log.
         if (!WifiReader.isWifiEnabled(context)) return@withLock

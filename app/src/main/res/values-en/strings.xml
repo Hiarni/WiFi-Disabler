@@ -76,8 +76,9 @@
     <string name="channel_service_name">Background service</string>
     <string name="channel_service_desc">Silent notification required by Android while reliable mode is on.</string>
     <string name="channel_events_name">Switch-off notices</string>
-    <string name="channel_events_desc">Shown when Wi-Fi was turned off or could not be turned off.</string>
+    <string name="channel_events_desc">Shown when Wi-Fi was turned off or could not be turned off or checked.</string>
     <string name="service_notification_title">Watching Wi-Fi connections</string>
     <string name="event_notification_success">Wi-Fi turned off – connected to “%1$s”.</string>
     <string name="event_notification_failed">Could not turn off Wi-Fi for “%1$s”.</string>
+    <string name="event_notification_unreadable">Can’t read the Wi-Fi name, so the guard can’t act. Tap to finish setup.</string>
 </resources>

@@ -77,8 +77,9 @@
     <string name="channel_service_name">Hintergrunddienst</string>
     <string name="channel_service_desc">Stille Benachrichtigung, die Android im zuverlässigen Modus verlangt.</string>
     <string name="channel_events_name">Abschalt-Hinweise</string>
-    <string name="channel_events_desc">Erscheint, wenn WLAN ausgeschaltet wurde oder nicht ausgeschaltet werden konnte.</string>
+    <string name="channel_events_desc">Erscheint, wenn WLAN ausgeschaltet wurde oder nicht ausgeschaltet bzw. geprüft werden konnte.</string>
     <string name="service_notification_title">Überwacht WLAN-Verbindungen</string>
     <string name="event_notification_success">WLAN ausgeschaltet – verbunden mit „%1$s“.</string>
     <string name="event_notification_failed">WLAN konnte für „%1$s“ nicht ausgeschaltet werden.</string>
+    <string name="event_notification_unreadable">WLAN-Name nicht lesbar, die Überwachung wirkt nicht. Tippen, um die Einrichtung abzuschließen.</string>
 </resources>

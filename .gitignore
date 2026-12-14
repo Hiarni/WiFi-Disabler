@@ -2,6 +2,9 @@
 .gradle/
 build/
 local.properties
+# Signierschlüssel nie ins Repo (liegt in WiFi-Disabler-Tools/signing und als GitHub-Secret)
+*.keystore
+*.jks
 .idea/
 *.iml
 .kotlin/

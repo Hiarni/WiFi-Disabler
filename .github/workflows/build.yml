@@ -23,11 +23,18 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5  # v6 bringt neue Nutzungsbedingungen fürs Caching
 
       - name: APK bauen
+        env:
+          SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
         run: |
+          # Ohne Secrets (z. B. Dependabot-PRs) entsteht nur eine unsignierte APK, Releases gibt es nur auf main.
+          if [ -n "$SIGNING_KEYSTORE_BASE64" ]; then
+            echo "$SIGNING_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            export SIGNING_KEYSTORE="$RUNNER_TEMP/release.jks"
+          fi
           ./gradlew testDebugUnitTest lintRelease assembleRelease --no-daemon
           v=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts)
           echo "VERSION=$v" >> "$GITHUB_ENV"
-          cp app/build/outputs/apk/release/app-release.apk "WiFi-Disabler-v$v.apk"
 
       - name: Release
         if: github.ref_name == 'main'
@@ -41,6 +48,8 @@ jobs:
             echo "::notice::$tag existiert schon – kein neues Release. Für ein Release die Version erhöhen."
             exit 0
           fi
+          # Fehlt das signierte APK (Secrets nicht gesetzt), bricht das Release hier ab.
+          cp app/build/outputs/apk/release/app-release.apk "$apk"
           # Hauptpunkte: „- “-Zeilen vor <details>. Fehlerbehebungen: der ganze <details>-Block (farbige Tabelle), unverändert
           section() { awk -v v="## $VERSION" '$0==v{f=1;d=0;next} /^## /{f=0} f && /^<details>/{d=1} f && /^- / && !d' "$1"; }
           fixblock() { awk -v v="## $VERSION" '$0==v{f=1;next} /^## /{f=0} f && /^<details>/{d=1} f && d {print} f && /^<\/details>/{d=0}' "$1"; }

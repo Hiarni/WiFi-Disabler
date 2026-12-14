@@ -1,0 +1,64 @@
+package dev.hiarni.wifidisabler
+
+import android.app.NotificationManager
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import android.net.wifi.WifiManager
+import dev.hiarni.wifidisabler.core.Guard
+import dev.hiarni.wifidisabler.data.SettingsRepository
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowNetworkCapabilities
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class GuardDecisionTest {
+    private val app = RuntimeEnvironment.getApplication()
+    private val repo = SettingsRepository.get(app)
+    private val wifi = app.getSystemService(WifiManager::class.java)
+    private var switchOffs = 0
+
+    /** Stands in for setWifiEnabled(false): counts and really turns the (shadow) Wi-Fi off. */
+    private val fakeSwitch = { switchOffs++; wifi.setWifiEnabled(false); true }
+
+    @Before fun setUp(): Unit = runBlocking {
+        repo.snapshot().blocked.forEach { repo.removeBlocked(it) }
+        repo.clearEvents()
+        repo.addBlocked("Car Hotspot")
+        wifi.setWifiEnabled(true)
+    }
+
+    private fun connected(name: String?) = runBlocking { Guard.onWifiAvailable(app, fakeSwitch) { name } }
+
+    @Test fun `a blocked network is switched off and logged once, even when reported twice`() {
+        connected("Car Hotspot")
+        connected("Car Hotspot")
+        assertEquals(1, switchOffs)
+        assertEquals(listOf("Car Hotspot"), runBlocking { repo.snapshot().events.map { it.ssid } })
+    }
+
+    @Test fun `other networks and a paused guard leave Wi-Fi alone`() {
+        connected("Home")
+        runBlocking { repo.setEnabled(false) }
+        connected("Car Hotspot")
+        assertEquals(0, switchOffs)
+    }
+
+    @Test fun `an unreadable name while connected is reported`() {
+        val cm = app.getSystemService(ConnectivityManager::class.java)
+        val caps = ShadowNetworkCapabilities.newInstance()
+        shadowOf(caps).addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
+        shadowOf(cm).setNetworkCapabilities(cm.activeNetwork, caps)
+
+        connected(null)
+        assertEquals(0, switchOffs)
+        assertEquals(1, shadowOf(app.getSystemService(NotificationManager::class.java)).allNotifications.size)
+    }
+}

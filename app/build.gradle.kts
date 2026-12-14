@@ -17,17 +17,20 @@ android {
         // apps targeting API 28 or lower. This is the core mechanism of the app – see README.
         //noinspection ExpiredTargetSdkVersion,OldTargetApi
         targetSdk = 28
-        versionCode = 4
-        versionName = "1.1.2"
+        versionCode = 5
+        versionName = "1.2.0"
     }
 
-    // Signatur
+    // Release key stays out of the repo: the workflow writes it from GitHub secrets. Without
+    // SIGNING_KEYSTORE the release APK is built unsigned (fine for tests and lint).
     signingConfigs {
-        create("wifidisabler") {
-            storeFile = file("wifidisabler.keystore")
-            storePassword = "wifidisabler"
-            keyAlias = "wifidisabler"
-            keyPassword = "wifidisabler"
+        System.getenv("SIGNING_KEYSTORE")?.let { path ->
+            create("release") {
+                storeFile = file(path)
+                storePassword = System.getenv("SIGNING_PASSWORD")
+                keyAlias = "wifidisabler"
+                keyPassword = System.getenv("SIGNING_PASSWORD")
+            }
         }
     }
 
@@ -36,10 +39,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.getByName("wifidisabler")
-        }
-        debug {
-            signingConfig = signingConfigs.getByName("wifidisabler")
+            signingConfig = signingConfigs.findByName("release")
         }
     }
 

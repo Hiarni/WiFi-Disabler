@@ -26,6 +26,9 @@ Unter [Releases](../../releases/latest) die Datei `WiFi-Disabler-vX.Y.Z.apk` lad
 Play Protect warnt dabei, die App sei für eine ältere Android-Version gebaut. Das ist Absicht (siehe
 [Warum Android 9?](#warum-android-9)), also *Trotzdem installieren* wählen.
 
+> **Von 1.1.x auf 1.2.0:** Die App hat einen neuen Signierschlüssel, Android nimmt sie darum nicht als Update an.
+> Die alte Version einmal deinstallieren, 1.2.0 installieren und die Netzwerke neu eintragen.
+
 1. **Netz hinzufügen:** Während der Verbindung *„…“ hinzufügen* tippen oder den Namen (SSID) eintippen.
 2. **Standort › Immer zulassen:** Android verrät WLAN-Namen nur Apps mit Standortzugriff, auch im Hintergrund.
 3. **Standort eingeschaltet lassen:** Ist er aus, verbirgt Android Netzwerknamen vor allen Apps.
@@ -96,7 +99,9 @@ Mit JDK 17 und Android SDK:
 
 Die Screenshots oben entstehen ohne Emulator aus den Tests: `./gradlew recordRoborazziDebug`.
 
-Jeder Push auf `main` baut die APK und veröffentlicht sie als Release.
+Ohne Signierschlüssel entsteht eine unsignierte APK. Signiert wird mit den Umgebungsvariablen `SIGNING_KEYSTORE` und
+`SIGNING_PASSWORD`; der Workflow holt beides aus GitHub-Secrets. Jeder Push auf `main` mit neuer Version baut die
+signierte APK und veröffentlicht sie als Release.
 
 ## Lizenz
 

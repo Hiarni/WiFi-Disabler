@@ -12,6 +12,22 @@
 
 </div>
 
+## 1.2.0
+
+- **Neuer Signierschlüssel:** Der bisherige war öffentlich, damit hätte jeder ein falsches Update unterschieben können. Vor dem Update die alte Version einmal deinstallieren und die Netzwerke neu eintragen
+- Ist der WLAN-Name nicht lesbar (etwa ohne Standortzugriff), meldet die App das, statt still nichts zu tun
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/WiFi-Disabler@main/docs/badges/fix-de-1.svg" alt="1 Fehlerbehebung – Liste anzeigen"></picture></summary>
+
+<br>
+
+| Bereich | Was jetzt besser ist |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Bedienung-8B5CF6?style=flat-square" alt="Bedienung"></picture> | Schnelles Ein- und Ausschalten des zuverlässigen Modus lässt die App nicht mehr abstürzen |
+
+</details>
+
 ## 1.1.2
 
 <details>

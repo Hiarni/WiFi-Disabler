@@ -12,6 +12,22 @@
 
 </div>
 
+## 1.2.0
+
+- **New signing key:** the old one was public, so anyone could have slipped in a fake update. Uninstall the old version once before updating and add your networks again
+- If the Wi-Fi name can't be read (for example without location access), the app now says so instead of silently doing nothing
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/WiFi-Disabler@main/docs/badges/fix-en-1.svg" alt="1 bug fix – Show list"></picture></summary>
+
+<br>
+
+| Area | What is better now |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Controls-8B5CF6?style=flat-square" alt="Controls"></picture> | Quickly switching reliable mode on and off no longer crashes the app |
+
+</details>
+
 ## 1.1.2
 
 <details>

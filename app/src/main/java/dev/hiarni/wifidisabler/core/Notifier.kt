@@ -72,13 +72,16 @@ object Notifier {
             .build()
     }
 
-    fun showDisabled(context: Context, ssid: String, success: Boolean) {
+    fun showDisabled(context: Context, ssid: String, success: Boolean) = show(
+        context,
+        context.getString(if (success) R.string.event_notification_success else R.string.event_notification_failed, ssid),
+    )
+
+    /** Wi-Fi is connected but its name stays hidden (location access or location off) – the guard is blind. */
+    fun showUnreadable(context: Context) = show(context, context.getString(R.string.event_notification_unreadable))
+
+    private fun show(context: Context, text: String) {
         ensureEventChannel(context)
-        val text = if (success) {
-            context.getString(R.string.event_notification_success, ssid)
-        } else {
-            context.getString(R.string.event_notification_failed, ssid)
-        }
         val notification = Notification.Builder(context, CHANNEL_EVENTS)
             .setSmallIcon(R.drawable.ic_tile)
             .setContentTitle(context.getString(R.string.app_name))

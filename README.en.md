@@ -26,6 +26,9 @@ Download `WiFi-Disabler-vX.Y.Z.apk` from [Releases](../../releases/latest) and i
 will warn that the app was built for an older version of Android. That is intended (see
 [Why Android 9?](#why-android-9)), so choose *Install anyway*.
 
+> **From 1.1.x to 1.2.0:** the app has a new signing key, so Android won't accept it as an update. Uninstall the old
+> version once, install 1.2.0 and add your networks again.
+
 1. **Add a network:** tap *Add “…”* while connected, or type its name (SSID).
 2. **Location › Allow all the time:** Android only reveals Wi-Fi names to apps with location access, also in the background.
 3. **Keep location turned on:** with location off, Android hides network names from every app.
@@ -93,7 +96,9 @@ With JDK 17 and the Android SDK:
 
 The screenshots above are rendered from the tests, without an emulator: `./gradlew recordRoborazziDebug`.
 
-Every push to `main` builds the APK and publishes it as a release.
+Without a signing key the APK is built unsigned. Signing uses the environment variables `SIGNING_KEYSTORE` and
+`SIGNING_PASSWORD`; the workflow takes both from GitHub secrets. Every push to `main` with a new version builds the
+signed APK and publishes it as a release.
 
 ## License
 

@@ -11,27 +11,24 @@ import dev.hiarni.wifidisabler.core.Guard
 import dev.hiarni.wifidisabler.data.Settings
 import dev.hiarni.wifidisabler.data.SettingsRepository
 import dev.hiarni.wifidisabler.ui.MainActivity
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Quick Settings tile to pause/resume the guard without opening the app. */
 class GuardTileService : TileService() {
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private val appScope get() = (application as WifiDisablerApp).appScope
 
     override fun onStartListening() {
         super.onStartListening()
-        scope.launch { render(SettingsRepository.get(this@GuardTileService).snapshot()) }
+        appScope.launch { render(SettingsRepository.get(this@GuardTileService).snapshot()) }
     }
 
     override fun onClick() {
         super.onClick()
         // Process-wide scope: closing the panel right after the tap destroys this service, but the
         // watcher must still be re-armed or released.
-        (application as WifiDisablerApp).appScope.launch {
+        appScope.launch {
             val repo = SettingsRepository.get(this@GuardTileService)
             // Decided on the stored list, not on the last rendering: a tap right after opening the panel
             // may come before the first render and would otherwise pause the guard without networks.
@@ -70,10 +67,5 @@ class GuardTileService : TileService() {
             }
         }
         tile.updateTile()
-    }
-
-    override fun onDestroy() {
-        scope.cancel()
-        super.onDestroy()
     }
 }
