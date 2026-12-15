@@ -14,6 +14,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -29,6 +30,9 @@ class ScreenshotTest {
 
     private val now = 1_795_500_000_000L
 
+    /** From the merged manifest, so the footer in the README screenshots follows app/build.gradle.kts. */
+    private val version = BuildConfigInfo.versionName(RuntimeEnvironment.getApplication())
+
     private val configured = UiState(
         settings = Settings(
             enabled = true,
@@ -40,14 +44,14 @@ class ScreenshotTest {
         ),
         setup = SetupState(locationGranted = true, backgroundLocationGranted = true, locationServiceOn = true, batteryUnrestricted = true),
         currentSsid = "Corner Cafe",
-        versionName = "1.2.0",
+        versionName = version,
         loaded = true,
     )
 
     private val fresh = UiState(
         settings = Settings(),
         setup = SetupState(locationGranted = false, backgroundLocationGranted = false, locationServiceOn = true, batteryUnrestricted = false),
-        versionName = "1.2.0",
+        versionName = version,
         loaded = true,
     )
 
