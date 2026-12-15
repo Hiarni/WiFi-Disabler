@@ -33,7 +33,7 @@ Play Protect warnt dabei, die App sei für eine ältere Android-Version gebaut. 
 2. **Standort › Immer zulassen:** Android verrät WLAN-Namen nur Apps mit Standortzugriff, auch im Hintergrund.
 3. **Standort eingeschaltet lassen:** Ist er aus, verbirgt Android Netzwerknamen vor allen Apps.
 4. **Benachrichtigungen erlauben** (ab Android 13): Android fragt danach, sobald das erste Netz in der Liste steht.
-   Nur so erfährst du, wenn WLAN einmal nicht ausgeschaltet werden konnte.
+   Nur so erfährst du, wenn WLAN einmal nicht ausgeschaltet werden konnte oder der WLAN-Name nicht lesbar ist.
 
 Fertig. Die App zeigt nur Schritte an, die noch fehlen. Laufen muss sie dafür nicht: Android weckt sie, sobald
 sich das Gerät mit einem WLAN verbindet.
@@ -86,7 +86,8 @@ Kein Konto, keine Werbung, kein Tracking und keine Internet-Berechtigung. Gespei
 die Einstellungen und das Protokoll, ausschließlich auf dem Gerät.
 
 Die Standortberechtigung dient nur dazu, den WLAN-Namen zu lesen, die App fragt nie eine Position ab.
-Benachrichtigungen und Vordergrunddienst werden nur für den zuverlässigen Modus und die optionalen Hinweise genutzt.
+Benachrichtigungen und Vordergrunddienst werden nur für den zuverlässigen Modus, Fehlermeldungen und die optionalen
+Hinweise genutzt.
 Ist die Gerätesicherung von Android aktiv, kann das System die Einstellungen darin aufnehmen.
 
 ## Bauen

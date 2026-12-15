@@ -12,9 +12,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
-/** Brand accent used for the "cut" in the logo. */
-val SignalOrange = Color(0xFFFF8A3D)
-
 private val Light: ColorScheme = lightColorScheme(
     primary = Color(0xFF0E6670), onPrimary = Color.White,
     primaryContainer = Color(0xFFA7EEF7), onPrimaryContainer = Color(0xFF001F24),

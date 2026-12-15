@@ -33,7 +33,7 @@ will warn that the app was built for an older version of Android. That is intend
 2. **Location › Allow all the time:** Android only reveals Wi-Fi names to apps with location access, also in the background.
 3. **Keep location turned on:** with location off, Android hides network names from every app.
 4. **Allow notifications** (Android 13+): Android asks as soon as the first network is on the list. It's the only
-   way to learn when Wi-Fi could not be switched off.
+   way to learn when Wi-Fi could not be switched off or the Wi-Fi name can't be read.
 
 That's it. The app only shows steps that are still missing. It doesn't have to keep running: Android wakes it as
 soon as the device joins a Wi-Fi network.
@@ -83,8 +83,8 @@ No account, no ads, no tracking and no internet permission. Only the network lis
 on the device only.
 
 The location permission is used solely to read the Wi-Fi name; the app never requests a position. Notifications
-and the foreground service are only used for reliable mode and the optional notices. If Android's device backup
-is enabled, the system may include the settings in it.
+and the foreground service are only used for reliable mode, error reports and the optional notices. If Android's
+device backup is enabled, the system may include the settings in it.
 
 ## Build
 
