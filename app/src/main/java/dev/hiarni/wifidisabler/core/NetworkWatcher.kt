@@ -18,6 +18,12 @@ object NetworkWatcher {
     const val ACTION_WIFI_AVAILABLE = "dev.hiarni.wifidisabler.action.WIFI_AVAILABLE"
     private const val REQUEST_CODE = 1
 
+    /** Every Wi-Fi network, also local-only ones without internet (e.g. car or device hotspots). */
+    val wifiRequest: NetworkRequest = NetworkRequest.Builder()
+        .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
+        .removeCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+        .build()
+
     private fun mutableFlag(): Int =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0
 
@@ -34,14 +40,9 @@ object NetworkWatcher {
         val app = context.applicationContext
         if (!force && pendingIntent(app, PendingIntent.FLAG_NO_CREATE) != null) return
         val cm = app.getSystemService(ConnectivityManager::class.java) ?: return
-        val request = NetworkRequest.Builder()
-            .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
-            // Also catch local-only networks without internet (e.g. car or device hotspots).
-            .removeCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
-            .build()
         val pi = pendingIntent(app, PendingIntent.FLAG_UPDATE_CURRENT) ?: return
         // Re-registering the same PendingIntent replaces the previous request – safe to call repeatedly.
-        runCatching { cm.registerNetworkCallback(request, pi) }
+        runCatching { cm.registerNetworkCallback(wifiRequest, pi) }
     }
 
     fun unregister(context: Context) {

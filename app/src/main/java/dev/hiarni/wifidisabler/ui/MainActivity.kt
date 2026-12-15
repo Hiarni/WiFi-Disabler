@@ -10,8 +10,6 @@ import android.content.IntentFilter
 import android.location.LocationManager
 import android.net.ConnectivityManager
 import android.net.Network
-import android.net.NetworkCapabilities
-import android.net.NetworkRequest
 import androidx.core.net.toUri
 import android.os.Build
 import android.os.Bundle
@@ -26,6 +24,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.hiarni.wifidisabler.core.NetworkWatcher
 import dev.hiarni.wifidisabler.core.Notifier
 import dev.hiarni.wifidisabler.core.SetupState
 import dev.hiarni.wifidisabler.core.Vendor
@@ -102,11 +101,10 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
-        val wifi = NetworkRequest.Builder()
-            .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
-            .removeCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
-            .build()
-        runCatching { getSystemService(ConnectivityManager::class.java)?.registerNetworkCallback(wifi, networkCallback) }
+        // Same request as the guard, so the screen sees exactly the networks the guard reacts to.
+        runCatching {
+            getSystemService(ConnectivityManager::class.java)?.registerNetworkCallback(NetworkWatcher.wifiRequest, networkCallback)
+        }
         ContextCompat.registerReceiver(
             this, locationReceiver, IntentFilter(LocationManager.PROVIDERS_CHANGED_ACTION),
             ContextCompat.RECEIVER_NOT_EXPORTED,
