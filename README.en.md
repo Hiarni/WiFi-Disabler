@@ -60,11 +60,13 @@ Device-specific guides are on [dontkillmyapp.com](https://dontkillmyapp.com).
 
 | | |
 |---|---|
-| **Network list** | Add the current network with one tap or type an SSID |
-| **Unobtrusive** | No permanent notification, no questions after setup |
+| **Network list** | Add the current network with one tap or type an SSID, also networks without internet such as car hotspots |
+| **Unobtrusive** | No permanent notification, no questions after setup, active again on its own after a restart or update |
+| **Pause** | With a switch in the app or the Quick Settings tile; without networks the tile opens the app |
+| **Notices** | Always reports when Wi-Fi can't be switched off or the Wi-Fi name can't be read; optionally a silent notice for every switch-off |
 | **Reliable mode** | Optional silent background service for systems that stop apps |
-| **Tile** | Pause and resume from Quick Settings; without networks it opens the app |
 | **Log** | The last 20 switch-offs, stored locally only |
+| **Design** | Light or dark following the system, on Android 12+ in your wallpaper colours |
 | **Language** | German or English, following the system |
 
 ## Why Android 9?

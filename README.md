@@ -62,11 +62,13 @@ Gerätespezifische Anleitungen gibt es auf [dontkillmyapp.com](https://dontkillm
 
 | | |
 |---|---|
-| **Netzwerkliste** | Aktuelles Netz mit einem Tipp hinzufügen oder SSID eintippen |
-| **Unauffällig** | Keine Dauerbenachrichtigung, keine Rückfragen nach der Einrichtung |
+| **Netzwerkliste** | Aktuelles Netz mit einem Tipp hinzufügen oder SSID eintippen, auch Netze ohne Internet wie Auto-Hotspots |
+| **Unauffällig** | Keine Dauerbenachrichtigung, keine Rückfragen nach der Einrichtung, nach Neustart und Update von selbst wieder aktiv |
+| **Pausieren** | Per Schalter in der App oder per Kachel in den Schnelleinstellungen, ohne Netze öffnet die Kachel die App |
+| **Hinweise** | Meldet immer, wenn WLAN nicht ausgeschaltet oder der WLAN-Name nicht gelesen werden kann, auf Wunsch still auch jede Abschaltung |
 | **Zuverlässiger Modus** | Optionaler stiller Hintergrunddienst für Systeme, die Apps beenden |
-| **Kachel** | In den Schnelleinstellungen pausieren und fortsetzen, ohne Netze öffnet sie die App |
 | **Protokoll** | Die letzten 20 Abschaltungen, nur lokal |
+| **Design** | Hell oder dunkel wie das System, ab Android 12 in den Farben des Hintergrundbilds |
 | **Sprache** | Deutsch oder Englisch, wie das System |
 
 ## Warum Android 9?
