@@ -8,7 +8,12 @@
 
 **Schaltet WLAN automatisch aus, sobald sich dein Android-Gerät mit einem gewählten Netz verbindet.**
 
-[Download](../../releases/latest) · [Schnellstart](#schnellstart) · [Funktionen](#funktionen) · [Was geht, was nicht](#was-geht-was-nicht) · [Änderungen](CHANGELOG.md)
+![Version](https://img.shields.io/github/v/release/Hiarni/WiFi-Disabler?label=Version&color=5b6cff)
+![Android](https://img.shields.io/badge/Android-8%2B-3ddc84?logo=android&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack_Compose-7f52ff?logo=kotlin&logoColor=white)
+![Lizenz](https://img.shields.io/badge/Lizenz-MIT-f5a623)
+
+[**APK herunterladen**](../../releases/latest) · [**Alle Versionen**](../../releases) · [**Änderungen**](CHANGELOG.md)
 
 <sub>Android 8 und neuer · ohne Root · Deutsch und Englisch</sub>
 
