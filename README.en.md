@@ -8,7 +8,9 @@
 
 **Turns Wi-Fi off automatically as soon as your Android device connects to a network you chose.**
 
-[Download](../../releases/latest) · [Setup](#setup) · [Features](#features) · [Changelog](CHANGELOG.en.md)
+[Download](../../releases/latest) · [Quick start](#quick-start) · [Features](#features) · [What works, what doesn't](#what-works-what-doesnt) · [Changelog](CHANGELOG.en.md)
+
+<sub>Android 8 and newer · no root · English and German</sub>
 
 </div>
 
@@ -20,73 +22,49 @@
 </tr>
 </table>
 
-## Setup
+## Quick start
 
-Download `WiFi-Disabler-vX.Y.Z.apk` from [Releases](../../releases/latest) and install it. Android or Play Protect
-will warn that the app was built for an older version of Android. That is intended (see
-[Why Android 9?](#why-android-9)), so choose *Install anyway*.
+1. [Download the APK](../../releases/latest) and install it. If Play Protect warns about an older Android version, choose *Install anyway* (see [What works, what doesn't](#what-works-what-doesnt)).
+2. **Add a network:** tap *Add “…”* while connected, or type its name (SSID).
+3. **Location › Allow all the time** and keep location on, otherwise Android hides Wi-Fi names.
+4. **Allow notifications** (Android 13+), otherwise error reports stay invisible.
 
-> **From 1.1.x to 1.2.0:** the app has a new signing key, so Android won't accept it as an update. Uninstall the old
-> version once, install 1.2.0 and add your networks again.
+The app only shows steps that are still missing and doesn't have to keep running: Android wakes it on every Wi-Fi connection.
 
-1. **Add a network:** tap *Add “…”* while connected, or type its name (SSID).
-2. **Location › Allow all the time:** Android only reveals Wi-Fi names to apps with location access, also in the background.
-3. **Keep location turned on:** with location off, Android hides network names from every app.
-4. **Allow notifications** (Android 13+): Android asks as soon as the first network is on the list. It's the only
-   way to learn when Wi-Fi could not be switched off or the Wi-Fi name can't be read.
-
-That's it. The app only shows steps that are still missing. It doesn't have to keep running: Android wakes it as
-soon as the device joins a Wi-Fi network.
-
-### If the system stops the app
-
-- **Battery › Unrestricted:** the app shows this step while it is missing.
-- **Autostart:** only exists on Xiaomi (including Redmi, POCO), Huawei, Honor, Oppo, Realme, OnePlus, Vivo (including
-  iQOO), Meizu, Tecno, Infinix and itel, where the app opens the right page directly. Samsung, Pixel, Motorola and others don't have this setting and don't need
-  it. On Samsung, just don't list the app as sleeping under *Battery › Background usage limits*.
-- **Cleaning and *Force stop*:** memory boosters, cleaner apps and *Force stop* in the app info stop the app
-  completely. Android also drops the Wi-Fi watch, and no app may restart itself after that. WiFi Disabler stays off
-  until you open it again. Fix: lock the app in the recent apps overview (lock icon or *Keep open*) or exclude it in
-  the cleaner. *Clear cache* is harmless, *Clear storage* also deletes your network list.
-- **Reliable mode:** a silent background service that Android restarts after a normal stop. Android requires a
-  notification for it. *Hide notification* in the app switches it off, the service keeps running.
-
-Device-specific guides are on [dontkillmyapp.com](https://dontkillmyapp.com).
-
-> If you only never want to join a network again, you don't need an app: forget the network or turn off
-> *Auto-connect* in the Wi-Fi settings.
+> **Updating from 1.1.x:** new signing key. Uninstall the old version once and add your networks again.
 
 ## Features
 
-| | |
+| Area | What it does |
 |---|---|
-| **Network list** | Add the current network with one tap or type an SSID, also networks without internet such as car hotspots |
-| **Unobtrusive** | No permanent notification, no questions after setup, active again on its own after a restart or update |
-| **Pause** | With a switch in the app or the Quick Settings tile; without networks the tile opens the app |
-| **Notices** | Always reports when Wi-Fi can't be switched off or the Wi-Fi name can't be read; optionally a silent notice for every switch-off |
+| **Network list** | Add the current network with one tap or type an SSID, also car hotspots without internet |
+| **Pause** | With a switch in the app or the Quick Settings tile |
+| **Notices** | Always reports when Wi-Fi can't be switched off or the name can't be read; optionally every switch-off |
 | **Reliable mode** | Optional silent background service for systems that stop apps |
-| **Log** | The last 20 switch-offs, stored locally only |
+| **Log** | The last 20 switch-offs |
 | **Design** | Light or dark following the system, on Android 12+ in your wallpaper colours |
-| **Language** | German or English, following the system |
 
-## Why Android 9?
+## What works, what doesn't
 
-Since Android 10, only apps that target Android 9 (API 28) may switch Wi-Fi off via `setWifiEnabled()`. For all
-others it silently does nothing; the only official alternatives are root, Shizuku/ADB or device owner. The app
-therefore targets API 28 on purpose. That works without root from Android 8 to today, but rules out Google Play.
-Should Android ever stop installing apps with this target, a Shizuku or root path can be added.
+- **Targets Android 9:** since Android 10 only apps targeting API 28 may switch Wi-Fi off via `setWifiEnabled()`, otherwise it takes root or Shizuku. That works from Android 8 without root, but rules out Google Play.
+- **Only after connecting:** Wi-Fi goes off once the connection exists. A few seconds of traffic are possible, then it stays off.
+- **By name only:** any network with the same SSID triggers.
+- **Battery and autostart:** the app shows these steps while they are missing (autostart only on devices with their own block, such as Xiaomi, Huawei, Oppo or Vivo). If the system still stops the app, reliable mode helps; more on [dontkillmyapp.com](https://dontkillmyapp.com).
+- **Force stop** and cleaner apps stop the app until you open it again. Fix: lock the app in the recent apps overview or exclude it in the cleaner. *Clear storage* also deletes the network list.
+- **Never connecting again** needs no app: forget the network in the Wi-Fi settings.
 
-Limits: Wi-Fi can only be switched off *after* the connection exists, so a few seconds of traffic through that
-network are possible. Wi-Fi then stays off. Matching is by name only, any network with the same SSID triggers.
+## What you can rely on
 
-## Privacy
+- Only ever switches Wi-Fi off, never on, and only for networks on your list.
+- Active again on its own after a restart or update, without a permanent notification.
+- Location is only used to read the Wi-Fi name; the app never requests a position.
+- No account, no ads, no tracking. No internet permission: the app talks to no server, everything stays on the device (and in Android's device backup, if enabled).
 
-No account, no ads, no tracking and no internet permission. Only the network list, settings and log are stored,
-on the device only.
+## License
 
-The location permission is used solely to read the Wi-Fi name; the app never requests a position. Notifications
-and the foreground service are only used for reliable mode, error reports and the optional notices. If Android's
-device backup is enabled, the system may include the settings in it.
+[MIT](LICENSE), without warranty. Bundled libraries have their own licenses, see [third-party notices](THIRD_PARTY_NOTICES.md). Only use on your own devices or with permission.
+
+Wi-Fi® is a trademark of the Wi-Fi Alliance, Android a trademark of Google LLC. WiFi Disabler is not affiliated with either.
 
 ## Build
 
@@ -96,16 +74,4 @@ With JDK 17 and the Android SDK:
 ./gradlew testDebugUnitTest lintRelease assembleRelease
 ```
 
-The screenshots above are rendered from the tests, without an emulator: `./gradlew recordRoborazziDebug`.
-
-Without a signing key the APK is built unsigned. Signing uses the environment variables `SIGNING_KEYSTORE` and
-`SIGNING_PASSWORD`; the workflow takes both from GitHub secrets. Every push to `main` with a new version builds the
-signed APK and publishes it as a release.
-
-## License
-
-The code is licensed under the [MIT License](LICENSE). Bundled libraries have their own licenses, see
-[third-party notices](THIRD_PARTY_NOTICES.md).
-
-Wi-Fi® is a registered trademark of the Wi-Fi Alliance, Android a trademark of Google LLC. WiFi Disabler is an
-independent project and not affiliated with any of them. The icon is original artwork, not the Wi-Fi logo.
+Screenshots without an emulator: `./gradlew recordRoborazziDebug`. Signing uses `SIGNING_KEYSTORE` and `SIGNING_PASSWORD`, otherwise the APK is unsigned. A push to `main` with a new version publishes a release.

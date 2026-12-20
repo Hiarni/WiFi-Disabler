@@ -58,7 +58,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), UiState())
 
     init {
-        // Existing lists from older versions: let Android ask for notifications while the app is on screen.
+        // A list that already exists: let Android ask for notifications now, while on screen.
         viewModelScope.launch {
             if (repo.snapshot().blocked.isNotEmpty()) Notifier.ensureEventChannel(app)
         }
@@ -80,10 +80,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /**
-     * Runs in the process-wide scope, not [viewModelScope]: leaving the screen right after a change
-     * must not cancel the write or the re-registration of the watcher.
-     */
+    /** Process-wide scope: leaving the screen right after a change must not cancel the write or re-registration. */
     private fun mutate(syncWatcher: Boolean = true, block: suspend SettingsRepository.() -> Unit) {
         val app = getApplication<WifiDisablerApp>()
         app.appScope.launch {
@@ -112,10 +109,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         return true
     }
 
-    /**
-     * Adds the connected network exactly as Android reports it – no trimming or length check,
-     * otherwise names with outer spaces or non-UTF-8 (hex) names would never match.
-     */
+    /** Exactly as Android reports it: trimming or a length check would break names with outer spaces or hex names. */
     fun addCurrentNetwork(ssid: String) = block(ssid)
 
     private fun block(ssid: String) {

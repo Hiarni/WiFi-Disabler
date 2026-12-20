@@ -61,7 +61,7 @@ import androidx.compose.ui.unit.dp
 import dev.hiarni.wifidisabler.R
 import dev.hiarni.wifidisabler.core.GuardEvent
 
-/** All user actions of the main screen – keeps [MainScreen] stateless and previewable. */
+/** Keeps [MainScreen] stateless and previewable. */
 data class MainActions(
     val onEnabledChange: (Boolean) -> Unit = {},
     val onReliableModeChange: (Boolean) -> Unit = {},
@@ -117,8 +117,6 @@ fun MainScreen(state: UiState, actions: MainActions, modifier: Modifier = Modifi
         }
     }
 }
-
-// ---------------------------------------------------------------- status
 
 private enum class Status { Empty, Active, Limited, Paused }
 
@@ -197,8 +195,6 @@ private fun StatusCard(state: UiState, actions: MainActions) {
         }
     }
 }
-
-// ---------------------------------------------------------------- setup
 
 @Composable
 private fun SetupCard(state: UiState, actions: MainActions) {
@@ -282,8 +278,6 @@ private fun SetupRow(done: Boolean, title: String, description: String, action: 
         }
     }
 }
-
-// ---------------------------------------------------------------- networks
 
 @Composable
 private fun NetworksCard(state: UiState, actions: MainActions) {
@@ -384,8 +378,6 @@ private fun NetworksCard(state: UiState, actions: MainActions) {
     }
 }
 
-// ---------------------------------------------------------------- options
-
 @Composable
 private fun OptionsCard(state: UiState, actions: MainActions) {
     SectionCard(title = stringResource(R.string.options_title)) {
@@ -431,8 +423,6 @@ private fun SwitchRow(title: String, description: String, checked: Boolean, onCh
     }
 }
 
-// ---------------------------------------------------------------- history
-
 @Composable
 private fun HistoryCard(events: List<GuardEvent>, actions: MainActions) {
     val context = LocalContext.current
@@ -440,7 +430,7 @@ private fun HistoryCard(events: List<GuardEvent>, actions: MainActions) {
         title = stringResource(R.string.history_title),
         trailing = { TextButton(onClick = actions.onClearHistory) { Text(stringResource(R.string.action_clear)) } },
     ) {
-        // All stored entries (at most GuardEvent.MAX_ENTRIES), as the README promises.
+        // All stored entries, at most GuardEvent.MAX_ENTRIES.
         events.forEach { e ->
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 4.dp)) {
                 Surface(
@@ -469,8 +459,6 @@ private fun HistoryCard(events: List<GuardEvent>, actions: MainActions) {
         }
     }
 }
-
-// ---------------------------------------------------------------- shared
 
 @Composable
 private fun SectionCard(

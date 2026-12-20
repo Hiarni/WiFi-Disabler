@@ -10,7 +10,6 @@ import android.os.PowerManager
 import androidx.core.content.ContextCompat
 import androidx.core.location.LocationManagerCompat
 
-/** Snapshot of everything the app needs from the system to work unattended. */
 data class SetupState(
     val locationGranted: Boolean,
     val backgroundLocationGranted: Boolean,
@@ -46,11 +45,7 @@ data class SetupState(
     }
 }
 
-/**
- * Manufacturers whose systems have their own "autostart" switch that blocks background apps until
- * allowed (see dontkillmyapp.com). Samsung, Motorola, Nothing, Pixel etc. have no such switch –
- * there the battery setting is all it takes.
- */
+/** Vendors with their own autostart switch that blocks background apps (see dontkillmyapp.com). */
 object Vendor {
     private val withAutostart = setOf(
         "xiaomi", "redmi", "poco", "huawei", "honor", "oppo", "realme", "oneplus",
@@ -60,10 +55,7 @@ object Vendor {
     fun hasAutostart(manufacturer: String = Build.MANUFACTURER, brand: String = Build.BRAND): Boolean =
         manufacturer.lowercase() in withAutostart || brand.lowercase() in withAutostart
 
-    /**
-     * Known autostart pages, tried in order. Not public API – they differ between system versions,
-     * so callers fall back to the app info page if none of them opens.
-     */
+    /** Not public API and different per system version: tried in order, callers fall back to app info. */
     val autostartPages: List<ComponentName> = listOf(
         "com.miui.securitycenter" to "com.miui.permcenter.autostart.AutoStartManagementActivity",
         "com.huawei.systemmanager" to "com.huawei.systemmanager.startupmgr.ui.StartupNormalAppListActivity",

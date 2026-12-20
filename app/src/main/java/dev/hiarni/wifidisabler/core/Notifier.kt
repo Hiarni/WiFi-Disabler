@@ -9,10 +9,7 @@ import android.content.Intent
 import dev.hiarni.wifidisabler.R
 import dev.hiarni.wifidisabler.ui.MainActivity
 
-/**
- * All notifications are silent and created lazily – channels only appear once a feature
- * that needs them is actually used. A failed switch-off is always reported, everything else is opt-in.
- */
+/** All notifications are silent; channels appear only once a feature needs them. */
 object Notifier {
     const val CHANNEL_SERVICE = "guard_service"
     const val CHANNEL_EVENTS = "guard_events"
@@ -36,8 +33,7 @@ object Notifier {
 
     /**
      * Android 13+ asks a targetSdk-28 app for notification access only when it creates its first channel
-     * while on screen. Created from the background, the prompt never shows and even failure reports stay
-     * hidden – so the UI calls this as soon as notifications can occur (first network, option switched on).
+     * on screen. From the background the prompt never shows and even failure reports stay hidden.
      */
     fun ensureEventChannel(context: Context) {
         manager(context)?.createNotificationChannel(

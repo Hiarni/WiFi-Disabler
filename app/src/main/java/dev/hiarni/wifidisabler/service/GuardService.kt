@@ -7,9 +7,8 @@ import android.os.IBinder
 import dev.hiarni.wifidisabler.core.Notifier
 
 /**
- * Optional "reliable mode": a foreground service that does nothing but keep the process alive,
- * for systems that kill background apps aggressively. Detection itself still runs through the
- * system-held network callback. Its notification uses the lowest importance (no status bar icon).
+ * Reliable mode: only keeps the process alive on systems that kill background apps.
+ * Detection still runs through the system-held network callback.
  */
 class GuardService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null

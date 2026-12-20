@@ -1,8 +1,7 @@
-# Gradle / Android Studio
 .gradle/
 build/
 local.properties
-# Signierschlüssel nie ins Repo (liegt in WiFi-Disabler-Tools/signing und als GitHub-Secret)
+# Signierschlüssel nie ins Repo
 *.keystore
 *.jks
 .idea/
@@ -11,8 +10,5 @@ local.properties
 captures/
 .externalNativeBuild/
 .cxx/
-
-
-# OS
 .DS_Store
 Thumbs.db

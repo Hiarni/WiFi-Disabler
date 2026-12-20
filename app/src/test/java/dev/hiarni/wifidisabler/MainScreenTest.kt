@@ -53,7 +53,7 @@ class MainScreenTest {
         val events = (1..GuardEvent.MAX_ENTRIES).map { GuardEvent(it * 60_000L, "Net $it", true) }
         show(Settings(blocked = setOf("Office"), events = events))
         compose.onNode(hasScrollAction()).performScrollToKey("history")
-        // The last entry, far beyond the 8 shown before 1.1.2.
+        // The last entry must be shown too.
         compose.onNodeWithText("Net ${GuardEvent.MAX_ENTRIES}").assertExists()
     }
 }

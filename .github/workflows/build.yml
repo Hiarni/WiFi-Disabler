@@ -20,14 +20,14 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - uses: gradle/actions/setup-gradle@v5  # v6 bringt neue Nutzungsbedingungen fürs Caching
+      - uses: gradle/actions/setup-gradle@v5  # v6: neue Gradle-Nutzungsbedingungen
 
       - name: APK bauen
         env:
           SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
           SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
         run: |
-          # Ohne Secrets (z. B. Dependabot-PRs) entsteht nur eine unsignierte APK, Releases gibt es nur auf main.
+          # Ohne Secrets (z. B. Dependabot) nur eine unsignierte APK.
           if [ -n "$SIGNING_KEYSTORE_BASE64" ]; then
             echo "$SIGNING_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
             export SIGNING_KEYSTORE="$RUNNER_TEMP/release.jks"
@@ -43,14 +43,13 @@ jobs:
         run: |
           tag="v$VERSION"
           apk="WiFi-Disabler-v$VERSION.apk"
-          # Tags are never moved: a new release needs a new version in app/build.gradle.kts.
           if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" >/dev/null 2>&1; then
             echo "::notice::$tag existiert schon – kein neues Release. Für ein Release die Version erhöhen."
             exit 0
           fi
-          # Fehlt das signierte APK (Secrets nicht gesetzt), bricht das Release hier ab.
+          # Ohne signierte APK bricht das Release hier ab.
           cp app/build/outputs/apk/release/app-release.apk "$apk"
-          # Hauptpunkte: „- “-Zeilen vor <details>. Fehlerbehebungen: der ganze <details>-Block (farbige Tabelle), unverändert
+          # Hauptpunkte („- “ vor <details>) und der <details>-Block der Version, unverändert
           section() { awk -v v="## $VERSION" '$0==v{f=1;d=0;next} /^## /{f=0} f && /^<details>/{d=1} f && /^- / && !d' "$1"; }
           fixblock() { awk -v v="## $VERSION" '$0==v{f=1;next} /^## /{f=0} f && /^<details>/{d=1} f && d {print} f && /^<\/details>/{d=0}' "$1"; }
           de=$(section CHANGELOG.md)
@@ -58,7 +57,7 @@ jobs:
           defix=$(fixblock CHANGELOG.md)
           enfix=$(fixblock CHANGELOG.en.md)
           rows() { echo "$1" | grep -c '^| <' || true; }
-          # Eine Version darf auch nur Fehlerbehebungen haben (dann ohne Hauptpunkte).
+          # Eine Version darf nur Fehlerbehebungen haben.
           if [ -z "$de$defix" ] || [ "$(echo "$de" | wc -l)" != "$(echo "$en" | wc -l)" ] || [ "$(rows "$defix")" != "$(rows "$enfix")" ]; then
             echo "::error::$VERSION fehlt in CHANGELOG.md/CHANGELOG.en.md oder die Punkte passen nicht zusammen."
             exit 1

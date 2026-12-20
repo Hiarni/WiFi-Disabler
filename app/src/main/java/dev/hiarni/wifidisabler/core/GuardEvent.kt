@@ -2,7 +2,6 @@ package dev.hiarni.wifidisabler.core
 
 import java.util.Base64
 
-/** One entry of the local activity log. Never leaves the device. */
 data class GuardEvent(
     val timestamp: Long,
     val ssid: String,

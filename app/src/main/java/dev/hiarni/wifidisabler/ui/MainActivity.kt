@@ -153,10 +153,7 @@ class MainActivity : ComponentActivity() {
         if (!opened) openAppSettings()
     }
 
-    /**
-     * Android requires a notification for the reliable-mode service, but the user may switch its
-     * channel off – the service keeps running. Opens exactly that channel's settings.
-     */
+    /** The service channel may be switched off; the service keeps running. */
     private fun openServiceNotificationSettings() {
         Notifier.ensureServiceChannel(this)
         val channel = Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)

@@ -6,16 +6,14 @@
 
 # Änderungen
 
-**Alle Neuerungen im WiFi Disabler, die neueste Version zuerst.**
-
 [Download](../../releases/latest) · [README](README.md)
 
 </div>
 
 ## 1.2.0
 
-- **Neuer Signierschlüssel:** Der bisherige war öffentlich, damit hätte jeder ein falsches Update unterschieben können. Vor dem Update die alte Version einmal deinstallieren und die Netzwerke neu eintragen
-- Ist der WLAN-Name nicht lesbar (etwa ohne Standortzugriff), meldet die App das, statt still nichts zu tun
+- **Neuer Signierschlüssel:** alte Version einmal deinstallieren und die Netzwerke neu eintragen
+- Meldet, wenn der WLAN-Name nicht lesbar ist
 
 <details>
 <summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/WiFi-Disabler@main/docs/badges/fix-de-1.svg" alt="1 Fehlerbehebung – Liste anzeigen"></picture></summary>
@@ -77,16 +75,12 @@
 
 ## 1.1.0
 
-- „Autostart erlauben“ nur noch auf Geräten, die diese Einstellung haben, und öffnet direkt die passende Seite
-- Zuverlässiger Modus: Benachrichtigung mit einem Tipp ausblenden, der Dienst läuft weiter
+- „Autostart erlauben“ nur auf Geräten mit dieser Einstellung, direkt zur passenden Seite
+- Benachrichtigung des zuverlässigen Modus ausblendbar
 - Lizenz jetzt MIT
 
 ## 1.0.0
 
-- Erste Veröffentlichung
-- WLAN aus, sobald sich das Gerät mit einem gewählten Netz verbindet
-- Aktuelles Netz mit einem Tipp hinzufügen oder Namen eintippen
+- Erste Veröffentlichung: WLAN aus, sobald sich das Gerät mit einem gewählten Netz verbindet
 - Erkennung im Hintergrund ohne Dauerbenachrichtigung
-- Optional: zuverlässiger Modus und Hinweis beim Abschalten
-- Schnelleinstellungs-Kachel und lokales Protokoll
-- Deutsch und Englisch, helles und dunkles Design
+- Zuverlässiger Modus, Kachel und lokales Protokoll

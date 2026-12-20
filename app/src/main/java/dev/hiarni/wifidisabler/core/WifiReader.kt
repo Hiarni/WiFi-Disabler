@@ -5,7 +5,7 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.net.wifi.WifiManager
 
-/** Reads the currently connected Wi-Fi network name. Requires location access + location enabled. */
+/** Needs location access and location switched on. */
 object WifiReader {
     @Suppress("DEPRECATION")
     fun currentSsid(context: Context): String? {

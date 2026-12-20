@@ -7,7 +7,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
-/** Central decision logic: is this a blocked network, and if so, switch Wi-Fi off. */
 object Guard {
     private const val SSID_RETRIES = 8
     private const val SSID_RETRY_DELAY_MS = 400L
@@ -18,7 +17,6 @@ object Guard {
     /** Overlapping syncs could otherwise unregister after a newer sync registered (or the reverse). */
     private val syncLock = Mutex()
 
-    /** Called whenever the system reports an available Wi-Fi network. */
     suspend fun onWifiAvailable(
         context: Context,
         wifiSwitch: WifiSwitch = LegacyWifiSwitch(context),
@@ -30,7 +28,7 @@ object Guard {
 
         val name = readSsid(context, read)
         if (name == null) {
-            // Connected, but Android hides the name: the guard cannot protect – "errors are always reported".
+            // Connected but the name is hidden: the guard is blind, so this is always reported.
             if (WifiReader.isWifiConnected(context)) Notifier.showUnreadable(context)
             return@withLock
         }
@@ -43,10 +41,7 @@ object Guard {
         if (settings.notifyOnDisable || !success) Notifier.showDisabled(context, name, success)
     }
 
-    /**
-     * Right after association the SSID can briefly be unavailable – retry for a few seconds.
-     * Stops at the first readable name, so a later failed read cannot discard it again.
-     */
+    /** The SSID can be unreadable right after association: retry briefly, keep the first readable name. */
     internal suspend fun readSsid(
         context: Context,
         read: (Context) -> String? = WifiReader::currentSsid,
@@ -58,10 +53,7 @@ object Guard {
         return null
     }
 
-    /**
-     * Brings system registrations in line with the stored settings. Idempotent.
-     * @param force see [NetworkWatcher.register]; `false` only for plain process starts.
-     */
+    /** Idempotent. [force]: see [NetworkWatcher.register], `false` only for plain process starts. */
     suspend fun sync(context: Context, force: Boolean = true) = syncLock.withLock {
         val settings = SettingsRepository.get(context).snapshot()
         if (settings.isActive) NetworkWatcher.register(context, force) else NetworkWatcher.unregister(context)

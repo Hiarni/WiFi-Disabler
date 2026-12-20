@@ -18,10 +18,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * Rendert die README-Screenshots auf der JVM (ohne Emulator).
- * Neu erzeugen: ./gradlew recordRoborazziDebug
- */
+/** README screenshots on the JVM, no emulator. Re-record: ./gradlew recordRoborazziDebug */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "de-$PHONE")
@@ -30,7 +27,7 @@ class ScreenshotTest {
 
     private val now = 1_795_500_000_000L
 
-    /** From the merged manifest, so the footer in the README screenshots follows app/build.gradle.kts. */
+    /** From the merged manifest, so the footer follows app/build.gradle.kts. */
     private val version = BuildConfigInfo.versionName(RuntimeEnvironment.getApplication())
 
     private val configured = UiState(

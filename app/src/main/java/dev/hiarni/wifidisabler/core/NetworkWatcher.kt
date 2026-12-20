@@ -10,9 +10,8 @@ import android.os.Build
 import dev.hiarni.wifidisabler.receiver.NetworkEventReceiver
 
 /**
- * Registers a system-held network callback that fires a broadcast whenever a Wi-Fi network
- * becomes available. No service has to run for this – the system wakes the app on demand.
- * The registration is lost on reboot / app update and is re-armed by [dev.hiarni.wifidisabler.receiver.BootReceiver].
+ * System-held callback: Android wakes the app on demand, no service needed.
+ * Lost on reboot or app update; [dev.hiarni.wifidisabler.receiver.BootReceiver] re-arms it.
  */
 object NetworkWatcher {
     const val ACTION_WIFI_AVAILABLE = "dev.hiarni.wifidisabler.action.WIFI_AVAILABLE"
@@ -33,8 +32,8 @@ object NetworkWatcher {
     }
 
     /**
-     * @param force re-register even if a registration already exists. A fresh registration makes the
-     * system report the current network again – wanted after settings changes, not on every process start.
+     * @param force re-register anyway; the system then reports the current network again.
+     * Wanted after settings changes, not on every process start.
      */
     fun register(context: Context, force: Boolean = true) {
         val app = context.applicationContext

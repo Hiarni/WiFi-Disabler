@@ -18,7 +18,7 @@ class SettingsRepositoryTest {
         val repo = SettingsRepository.get(RuntimeEnvironment.getApplication())
         repo.snapshot().blocked.forEach { repo.removeBlocked(it) }
 
-        // A pause left over from an empty list (e.g. the tile in 1.1.0) must not survive the first network.
+        // A pause left over from an empty list must not survive the first network.
         repo.setEnabled(false)
         repo.addBlocked("Office")
         assertTrue(repo.snapshot().enabled)

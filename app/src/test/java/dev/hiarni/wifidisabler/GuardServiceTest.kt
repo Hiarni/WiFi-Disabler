@@ -20,10 +20,7 @@ class GuardServiceTest {
     private val app = RuntimeEnvironment.getApplication()
     private val repo = SettingsRepository.get(app)
 
-    /**
-     * Goes through Guard.sync like the app does: the app start also runs a sync in the background,
-     * and with the settings stored first it decides the same way, whenever it runs.
-     */
+    /** Via Guard.sync with stored settings, so the background sync of the app start decides the same way. */
     private fun reliableMode(on: Boolean) = runBlocking {
         repo.addBlocked("Car Hotspot")
         repo.setEnabled(true)

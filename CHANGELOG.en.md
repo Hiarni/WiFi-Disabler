@@ -6,16 +6,14 @@
 
 # Changelog
 
-**Everything new in WiFi Disabler, latest version first.**
-
 [Download](../../releases/latest) · [README](README.en.md)
 
 </div>
 
 ## 1.2.0
 
-- **New signing key:** the old one was public, so anyone could have slipped in a fake update. Uninstall the old version once before updating and add your networks again
-- If the Wi-Fi name can't be read (for example without location access), the app now says so instead of silently doing nothing
+- **New signing key:** uninstall the old version once and add your networks again
+- Reports when the Wi-Fi name can't be read
 
 <details>
 <summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/WiFi-Disabler@main/docs/badges/fix-en-1.svg" alt="1 bug fix – Show list"></picture></summary>
@@ -77,16 +75,12 @@
 
 ## 1.1.0
 
-- “Allow autostart” only on devices that have this setting, and opens the right page directly
-- Reliable mode: hide its notification with one tap, the service keeps running
+- “Allow autostart” only on devices with this setting, straight to the right page
+- Reliable mode notification can be hidden
 - License is now MIT
 
 ## 1.0.0
 
-- First release
-- Wi-Fi off as soon as the device joins a chosen network
-- Add the current network with one tap or type a name
+- First release: Wi-Fi off as soon as the device joins a chosen network
 - Background detection without a permanent notification
-- Optional: reliable mode and switch-off notice
-- Quick Settings tile and local activity log
-- German and English, light and dark theme
+- Reliable mode, tile and local log

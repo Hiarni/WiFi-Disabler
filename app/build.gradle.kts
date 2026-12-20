@@ -13,16 +13,14 @@ android {
     defaultConfig {
         applicationId = "dev.hiarni.wifidisabler"
         minSdk = 26
-        // Deliberately kept at 28: since Android 10, WifiManager.setWifiEnabled() only works for
-        // apps targeting API 28 or lower. This is the core mechanism of the app – see README.
+        // Kept at 28 on purpose: since Android 10 setWifiEnabled() only works for apps targeting API 28 or lower.
         //noinspection ExpiredTargetSdkVersion,OldTargetApi
         targetSdk = 28
         versionCode = 5
         versionName = "1.2.0"
     }
 
-    // Release key stays out of the repo: the workflow writes it from GitHub secrets. Without
-    // SIGNING_KEYSTORE the release APK is built unsigned (fine for tests and lint).
+    // Release key comes from GitHub secrets; without SIGNING_KEYSTORE the release APK stays unsigned.
     signingConfigs {
         System.getenv("SIGNING_KEYSTORE")?.let { path ->
             create("release") {
@@ -57,7 +55,7 @@ android {
     }
 
     dependenciesInfo {
-        // No Google-encrypted dependency blob in the APK (keeps builds transparent / F-Droid friendly).
+        // No Google-encrypted dependency blob in the APK (F-Droid friendly).
         includeInApk = false
         includeInBundle = false
     }

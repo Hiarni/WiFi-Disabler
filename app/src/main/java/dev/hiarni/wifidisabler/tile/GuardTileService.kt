@@ -15,7 +15,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** Quick Settings tile to pause/resume the guard without opening the app. */
 class GuardTileService : TileService() {
     private val appScope get() = (application as WifiDisablerApp).appScope
 
