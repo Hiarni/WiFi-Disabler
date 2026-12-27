@@ -35,6 +35,13 @@ class GuardDecisionTest {
         wifi.setWifiEnabled(true)
     }
 
+    private fun connectWifi() {
+        val cm = app.getSystemService(ConnectivityManager::class.java)
+        val caps = ShadowNetworkCapabilities.newInstance()
+        shadowOf(caps).addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
+        shadowOf(cm).setNetworkCapabilities(cm.activeNetwork, caps)
+    }
+
     private fun connected(name: String?) = runBlocking { Guard.onWifiAvailable(app, fakeSwitch) { name } }
 
     @Test fun `a blocked network is switched off and logged once, even when reported twice`() {
@@ -51,6 +58,12 @@ class GuardDecisionTest {
         assertEquals(0, switchOffs)
     }
 
+    @Test fun `a repeated failure on the same connection is logged once`() {
+        connectWifi()
+        repeat(3) { runBlocking { Guard.onWifiAvailable(app, { false }) { "Car Hotspot" } } }
+        assertEquals(1, runBlocking { repo.snapshot().events.size })
+    }
+
     @Test fun `a pause while the name is still being read counts`() {
         runBlocking {
             Guard.onWifiAvailable(app, fakeSwitch) { runBlocking { repo.setEnabled(false) }; "Car Hotspot" }
@@ -59,11 +72,7 @@ class GuardDecisionTest {
     }
 
     @Test fun `an unreadable name while connected is reported`() {
-        val cm = app.getSystemService(ConnectivityManager::class.java)
-        val caps = ShadowNetworkCapabilities.newInstance()
-        shadowOf(caps).addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
-        shadowOf(cm).setNetworkCapabilities(cm.activeNetwork, caps)
-
+        connectWifi()
         connected(null)
         assertEquals(0, switchOffs)
         val notifications = shadowOf(app.getSystemService(NotificationManager::class.java))

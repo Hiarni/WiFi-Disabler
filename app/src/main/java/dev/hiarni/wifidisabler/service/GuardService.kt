@@ -10,6 +10,7 @@ import dev.hiarni.wifidisabler.WifiDisablerApp
 import dev.hiarni.wifidisabler.core.Guard
 import dev.hiarni.wifidisabler.core.NetworkWatcher
 import dev.hiarni.wifidisabler.core.Notifier
+import dev.hiarni.wifidisabler.core.WifiReader
 import kotlinx.coroutines.launch
 
 /**
@@ -18,7 +19,14 @@ import kotlinx.coroutines.launch
  */
 class GuardService : Service() {
     private val networkCallback = object : ConnectivityManager.NetworkCallback() {
-        override fun onAvailable(network: Network) {
+        override fun onAvailable(network: Network) = check()
+
+        /** Two networks overlapped during a switch: now the name of the remaining one can be read. */
+        override fun onLost(network: Network) {
+            if (WifiReader.isWifiConnected(applicationContext)) check()
+        }
+
+        private fun check() {
             (application as WifiDisablerApp).appScope.launch { Guard.onWifiAvailable(applicationContext) }
         }
     }

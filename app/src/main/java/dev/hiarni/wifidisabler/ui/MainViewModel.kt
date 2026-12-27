@@ -74,6 +74,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             repeat(SSID_RETRIES) {
                 val ssid = WifiReader.currentSsid(app)
                 currentSsid.value = ssid
+                // Without "Allow all the time" the name is only readable while the app is open.
+                if (ssid != null && setup.value.isReady) Notifier.clearUnreadable(app)
                 // Connected before the setup was finished: nothing else would report this network again.
                 if (Ssid.isBlocked(ssid, repo.snapshot().blocked)) {
                     getApplication<WifiDisablerApp>().appScope.launch { Guard.onWifiAvailable(app) }

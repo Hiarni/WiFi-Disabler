@@ -17,6 +17,11 @@ object Guard {
     /** Overlapping syncs could otherwise unregister after a newer sync registered (or the reverse). */
     private val syncLock = Mutex()
 
+    /** Connection, name and result last logged: the same outcome is not logged and reported again. */
+    private data class Outcome(val networks: Set<Long>, val name: String, val success: Boolean)
+
+    private var lastOutcome: Outcome? = null
+
     suspend fun onWifiAvailable(
         context: Context,
         wifiSwitch: WifiSwitch = LegacyWifiSwitch(context),
@@ -38,7 +43,11 @@ object Guard {
         // Already switched off by a previous report – nothing to do, nothing to log.
         if (!WifiReader.isWifiEnabled(context)) return@withLock
 
+        val networks = WifiReader.wifiNetworks(context)
         val success = wifiSwitch.disable()
+        val outcome = Outcome(networks, name, success)
+        if (networks.isNotEmpty() && outcome == lastOutcome) return@withLock
+        lastOutcome = outcome
         repo.addEvent(GuardEvent(System.currentTimeMillis(), name, success))
         if (settings.notifyOnDisable || !success) Notifier.showDisabled(context, name, success)
     }
@@ -61,20 +70,38 @@ object Guard {
         val handled = WifiReader.wifiNetworks(context)
         rearmLater(context, handled, NetworkWatcher.REARM_FALLBACK_MS)
         onWifiAvailable(context)
-        rearmLater(context, handled, NetworkWatcher.REARM_MS)
+        val stays = WifiReader.isWifiEnabled(context)
+        rearmLater(context, handled, if (stays) NetworkWatcher.SETTLE_MS else NetworkWatcher.REARM_MS)
     }
 
-    suspend fun rearm(context: Context, handled: Set<Long>) {
-        val connected = WifiReader.wifiNetworks(context)
-        if (connected.isNotEmpty() && handled.containsAll(connected)) {
-            rearmLater(context, connected, NetworkWatcher.RECHECK_MS)
-        } else {
-            sync(context)
+    /**
+     * @param mobile mobile data has just taken over; `false` for the alarm.
+     * @param weak see [NetworkWatcher.EXTRA_WEAK]
+     */
+    suspend fun rearm(context: Context, handled: Set<Long>, mobile: Boolean, weak: Boolean) {
+        // Any difference counts: with two networks at once, only the name of the main one was read.
+        if (handled.isEmpty() || WifiReader.wifiNetworks(context) != handled) return sync(context)
+
+        // The name may have become readable, or switching off failed before.
+        val blocked = SettingsRepository.get(context).snapshot().blocked
+        if (Ssid.isBlocked(WifiReader.currentSsid(context), blocked)) onWifiAvailable(context)
+        when {
+            !WifiReader.isWifiEnabled(context) -> rearmLater(context, handled, NetworkWatcher.REARM_MS)
+            // Usually Wi-Fi is about to go: look again soon. If it stays, it just has no internet.
+            mobile -> rearmLater(
+                context, handled, if (weak) NetworkWatcher.WEAK_WIFI_MS else NetworkWatcher.SETTLE_MS, weak = true,
+            )
+            else -> rearmLater(context, handled, NetworkWatcher.RECHECK_MS, wake = false, weak = weak)
         }
     }
 
-    private suspend fun rearmLater(context: Context, handled: Set<Long>, delayMs: Long) = syncLock.withLock {
-        if (SettingsRepository.get(context).snapshot().isActive) NetworkWatcher.scheduleRearm(context, handled, delayMs)
+    private suspend fun rearmLater(
+        context: Context, handled: Set<Long>, delayMs: Long, wake: Boolean = true, weak: Boolean = false,
+    ) = syncLock.withLock {
+        if (!SettingsRepository.get(context).snapshot().isActive) return@withLock
+        // Without waking, the watch below decides: if it stays silent, Wi-Fi is no longer weak.
+        NetworkWatcher.scheduleRearm(context, handled, delayMs, wake, weak && wake)
+        if (!wake) NetworkWatcher.watchMobile(context, handled, weak)
     }
 
     /** Idempotent. [force]: see [NetworkWatcher.register], `false` only for plain process starts. */
