@@ -53,6 +53,28 @@ object Guard {
         return null
     }
 
+    /** The system's report used up the registration, see [NetworkWatcher]. */
+    suspend fun onReported(context: Context) {
+        // Taken before the name is read: a network that joins meanwhile must not count as handled.
+        val handled = WifiReader.wifiNetworks(context)
+        rearmLater(context, handled, NetworkWatcher.REARM_FALLBACK_MS)
+        onWifiAvailable(context)
+        rearmLater(context, handled, NetworkWatcher.REARM_MS)
+    }
+
+    suspend fun rearm(context: Context, handled: Set<Long>) {
+        val connected = WifiReader.wifiNetworks(context)
+        if (connected.isNotEmpty() && handled.containsAll(connected)) {
+            rearmLater(context, connected, NetworkWatcher.RECHECK_MS)
+        } else {
+            sync(context)
+        }
+    }
+
+    private suspend fun rearmLater(context: Context, handled: Set<Long>, delayMs: Long) = syncLock.withLock {
+        if (SettingsRepository.get(context).snapshot().isActive) NetworkWatcher.scheduleRearm(context, handled, delayMs)
+    }
+
     /** Idempotent. [force]: see [NetworkWatcher.register], `false` only for plain process starts. */
     suspend fun sync(context: Context, force: Boolean = true) = syncLock.withLock {
         val settings = SettingsRepository.get(context).snapshot()

@@ -45,7 +45,7 @@ Die App zeigt nur Schritte, die noch fehlen, und muss nicht laufen: Android weck
 | **Netzwerkliste** | Aktuelles Netz mit einem Tipp hinzufügen oder SSID eintippen, auch Auto-Hotspots ohne Internet |
 | **Pausieren** | Per Schalter in der App oder per Kachel in den Schnelleinstellungen |
 | **Hinweise** | Meldet immer, wenn WLAN nicht ausgeschaltet oder der Name nicht gelesen werden kann; auf Wunsch jede Abschaltung |
-| **Zuverlässiger Modus** | Optionaler stiller Hintergrunddienst für Systeme, die Apps beenden |
+| **Zuverlässiger Modus** | Optionaler stiller Hintergrunddienst: reagiert immer sofort und hilft auf Systemen, die Apps beenden |
 | **Protokoll** | Die letzten 20 Abschaltungen |
 | **Design** | Hell oder dunkel wie das System, ab Android 12 in den Farben des Hintergrundbilds |
 
@@ -53,6 +53,7 @@ Die App zeigt nur Schritte, die noch fehlen, und muss nicht laufen: Android weck
 
 - **Ziel Android 9:** Seit Android 10 dürfen nur Apps mit Ziel API 28 WLAN per `setWifiEnabled()` ausschalten, sonst bräuchte es Root oder Shizuku. Das klappt ab Android 8 ohne Root, schließt aber Google Play aus.
 - **Erst nach dem Verbinden:** WLAN geht aus, sobald die Verbindung steht. Ein paar Sekunden Datenverkehr sind möglich, danach bleibt es aus.
+- **Direkter Wechsel von einem WLAN ins nächste:** Android meldet jede Verbindung nur einmal, danach prüft die App etwa jede Minute nach. Das Abschalten kann dann ein bis zwei Minuten dauern, mit Akku-Einschränkungen länger. Im zuverlässigen Modus geht es sofort.
 - **Nur am Namen:** Jedes Netz mit derselben SSID löst aus.
 - **Akku und Autostart:** Die App zeigt diese Schritte an, solange sie fehlen (Autostart nur auf Geräten mit eigener Sperre, etwa Xiaomi, Huawei, Oppo oder Vivo). Beendet das System die App trotzdem, hilft der zuverlässige Modus; mehr auf [dontkillmyapp.com](https://dontkillmyapp.com).
 - **Beenden erzwingen** und Aufräum-Apps stoppen die App bis zum nächsten Öffnen. Abhilfe: die App in der Übersicht der letzten Apps sperren oder im Reinigungs-Tool ausnehmen. *Speicher löschen* entfernt auch die Netzwerkliste.

@@ -15,12 +15,15 @@ object WifiReader {
         return Ssid.normalize(runCatching { wifi.connectionInfo?.ssid }.getOrNull())
     }
 
+    fun isWifiConnected(context: Context): Boolean = wifiNetworks(context).isNotEmpty()
+
+    /** Handles of all connected Wi-Fi networks; every new connection gets a new one. */
     @Suppress("DEPRECATION")
-    fun isWifiConnected(context: Context): Boolean {
-        val cm = context.applicationContext.getSystemService(ConnectivityManager::class.java) ?: return false
-        return cm.allNetworks.any { network ->
+    fun wifiNetworks(context: Context): Set<Long> {
+        val cm = context.applicationContext.getSystemService(ConnectivityManager::class.java) ?: return emptySet()
+        return cm.allNetworks.filter { network ->
             cm.getNetworkCapabilities(network)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true
-        }
+        }.map { it.networkHandle }.toSet()
     }
 
     /** `false` while Wi-Fi is off or already switching off. */

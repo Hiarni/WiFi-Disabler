@@ -45,7 +45,7 @@ The app only shows steps that are still missing and doesn't have to keep running
 | **Network list** | Add the current network with one tap or type an SSID, also car hotspots without internet |
 | **Pause** | With a switch in the app or the Quick Settings tile |
 | **Notices** | Always reports when Wi-Fi can't be switched off or the name can't be read; optionally every switch-off |
-| **Reliable mode** | Optional silent background service for systems that stop apps |
+| **Reliable mode** | Optional silent background service: always reacts at once and helps on systems that stop apps |
 | **Log** | The last 20 switch-offs |
 | **Design** | Light or dark following the system, on Android 12+ in your wallpaper colours |
 
@@ -53,6 +53,7 @@ The app only shows steps that are still missing and doesn't have to keep running
 
 - **Targets Android 9:** since Android 10 only apps targeting API 28 may switch Wi-Fi off via `setWifiEnabled()`, otherwise it takes root or Shizuku. That works from Android 8 without root, but rules out Google Play.
 - **Only after connecting:** Wi-Fi goes off once the connection exists. A few seconds of traffic are possible, then it stays off.
+- **Switching directly from one Wi-Fi to the next:** Android reports a connection only once, after that the app checks about every minute. Switching off can then take one to two minutes, longer with battery restrictions. In reliable mode it happens at once.
 - **By name only:** any network with the same SSID triggers.
 - **Battery and autostart:** the app shows these steps while they are missing (autostart only on devices with their own block, such as Xiaomi, Huawei, Oppo or Vivo). If the system still stops the app, reliable mode helps; more on [dontkillmyapp.com](https://dontkillmyapp.com).
 - **Force stop** and cleaner apps stop the app until you open it again. Fix: lock the app in the recent apps overview or exclude it in the cleaner. *Clear storage* also deletes the network list.
