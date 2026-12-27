@@ -1,75 +1,75 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
     <string name="app_name" translatable="false">WiFi Disabler</string>
-
-    <string name="status_active">Aktiv</string>
+    <string name="status_active">Active</string>
     <plurals name="status_active_desc">
-        <item quantity="one">Überwacht %d Netzwerk</item>
-        <item quantity="other">Überwacht %d Netzwerke</item>
+        <item quantity="one">Watching %d network</item>
+        <item quantity="other">Watching %d networks</item>
     </plurals>
-    <string name="status_limited">Einrichtung unvollständig</string>
-    <string name="status_limited_desc">Netzwerknamen können noch nicht gelesen werden – siehe unten.</string>
-    <string name="status_paused">Pausiert</string>
-    <string name="status_paused_desc">WLAN bleibt unangetastet.</string>
-    <string name="status_empty">Noch keine Netzwerke</string>
-    <string name="status_empty_desc">Füge unten ein Netzwerk hinzu.</string>
+    <string name="status_limited">Setup incomplete</string>
+    <string name="status_limited_desc">Network names can\'t be read yet – see below.</string>
+    <string name="status_paused">Paused</string>
+    <string name="status_paused_desc">Wi-Fi is left alone.</string>
+    <string name="status_empty">No networks yet</string>
+    <string name="status_empty_desc">Add a network below to get started.</string>
 
-    <string name="setup_title">Einrichtung</string>
-    <string name="setup_desc">Android verrät WLAN-Namen nur Apps mit Standortzugriff. Dein Standort wird weder gelesen noch gespeichert.</string>
-    <string name="setup_location_title">Standortzugriff: immer</string>
-    <string name="setup_location_desc">Nötig, um den Netzwerknamen zu lesen.</string>
-    <string name="setup_location_background_desc">„Immer zulassen“ wählen, damit es auch im Hintergrund funktioniert.</string>
-    <string name="setup_location_service_title">Standort eingeschaltet</string>
-    <string name="setup_location_service_desc">Ohne ihn verbirgt Android Netzwerknamen vor allen Apps.</string>
+    <string name="setup_title">Setup</string>
+    <string name="setup_desc">Android only reveals Wi-Fi network names to apps with location access. Your location is never read or stored.</string>
+    <string name="setup_location_title">Location access: always</string>
+    <string name="setup_location_desc">Needed to read the network name.</string>
+    <string name="setup_location_background_desc">Choose “Allow all the time” so it also works in the background.</string>
+    <string name="setup_location_service_title">Location turned on</string>
+    <string name="setup_location_service_desc">Without it, Android hides network names from all apps.</string>
 
-    <string name="reliability_title">Zuverlässigkeit</string>
-    <string name="reliability_desc">Manche Systeme beenden Hintergrund-Apps. Diese optionalen Schritte verhindern das.</string>
-    <string name="reliability_battery_title">Keine Akku-Einschränkungen</string>
-    <string name="reliability_battery_desc">Damit die App auch im Ruhezustand reagieren kann.</string>
-    <string name="reliability_autostart_title">Autostart erlauben</string>
-    <string name="reliability_autostart_desc">Dieses Gerät blockiert Apps im Hintergrund, bis Autostart erlaubt ist.</string>
+    <string name="reliability_title">Reliability</string>
+    <string name="reliability_desc">Some systems stop background apps. These optional steps prevent that.</string>
+    <string name="reliability_battery_title">No battery restrictions</string>
+    <string name="reliability_battery_desc">Lets the app react while the device is idle.</string>
+    <string name="reliability_autostart_title">Allow autostart</string>
+    <string name="reliability_autostart_desc">This device blocks background apps until autostart is allowed.</string>
 
-    <string name="networks_title">Netzwerke</string>
-    <string name="networks_desc">WLAN wird ausgeschaltet, sobald sich das Gerät mit einem dieser Netzwerke verbindet.</string>
-    <string name="networks_add_current">„%1$s“ hinzufügen</string>
-    <string name="networks_input_label">Netzwerkname (SSID)</string>
-    <string name="networks_input_invalid">Kein gültiger Netzwerkname (höchstens 32 Zeichen, Umlaute zählen doppelt).</string>
-    <string name="networks_empty">Keine Netzwerke hinzugefügt.</string>
+    <string name="networks_title">Networks</string>
+    <string name="networks_desc">Wi-Fi is switched off as soon as the device connects to one of these networks.</string>
+    <string name="networks_add_current">Add “%1$s”</string>
+    <string name="networks_input_label">Network name (SSID)</string>
+    <string name="networks_input_invalid">Not a valid network name (max. 32 characters, accented letters count double).</string>
+    <string name="networks_empty">No networks added.</string>
     <plurals name="networks_count">
-        <item quantity="one">%d Netzwerk</item>
-        <item quantity="other">%d Netzwerke</item>
+        <item quantity="one">%d network</item>
+        <item quantity="other">%d networks</item>
     </plurals>
 
-    <string name="options_title">Optionen</string>
-    <string name="option_reliable_title">Zuverlässiger Modus</string>
-    <string name="option_reliable_desc">Hält einen stillen Hintergrunddienst aktiv. Nur nötig, wenn das System die App beendet.</string>
-    <string name="option_reliable_hide_notification">Benachrichtigung ausblenden</string>
-    <string name="option_notify_title">Beim Abschalten benachrichtigen</string>
-    <string name="option_notify_desc">Zeigt eine stille Benachrichtigung, wenn WLAN ausgeschaltet wurde. Fehler werden immer gemeldet.</string>
+    <string name="options_title">Options</string>
+    <string name="option_reliable_title">Reliable mode</string>
+    <string name="option_reliable_desc">Keeps a silent background service running. Only needed if the system stops the app.</string>
+    <string name="option_reliable_hide_notification">Hide notification</string>
+    <string name="option_notify_title">Notify on switch-off</string>
+    <string name="option_notify_desc">Shows a silent notification when Wi-Fi was turned off. Failures are always reported.</string>
 
-    <string name="history_title">Letzte Aktivität</string>
-    <string name="history_success">WLAN ausgeschaltet</string>
-    <string name="history_failed">WLAN konnte nicht ausgeschaltet werden</string>
+    <string name="history_title">Recent activity</string>
+    <string name="history_success">Wi-Fi turned off</string>
+    <string name="history_failed">Could not turn off Wi-Fi</string>
 
-    <string name="action_allow">Erlauben</string>
-    <string name="action_turn_on">Einschalten</string>
-    <string name="action_open">Öffnen</string>
-    <string name="action_add">Hinzufügen</string>
-    <string name="action_clear">Leeren</string>
-    <string name="action_dismiss">Ausblenden</string>
-    <string name="action_remove_network">%1$s entfernen</string>
+    <string name="action_allow">Allow</string>
+    <string name="action_turn_on">Turn on</string>
+    <string name="action_open">Open</string>
+    <string name="action_add">Add</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_dismiss">Dismiss</string>
+    <string name="action_remove_network">Remove %1$s</string>
 
-    <string name="footer_source">Version %1$s · MIT · Quellcode</string>
-    <string name="footer_privacy">Kein Tracking. Kein Internetzugriff. Alles bleibt auf deinem Gerät.</string>
+    <string name="footer_source">Version %1$s · MIT · Source code</string>
+    <string name="footer_privacy">No tracking. No internet access. Everything stays on your device.</string>
 
-    <string name="tile_no_networks">Keine Netzwerke</string>
+    <string name="tile_no_networks">No networks</string>
 
-    <string name="channel_service_name">Hintergrunddienst</string>
-    <string name="channel_service_desc">Stille Benachrichtigung, die Android im zuverlässigen Modus verlangt.</string>
-    <string name="channel_events_name">Abschalt-Hinweise</string>
-    <string name="channel_events_desc">Erscheint, wenn WLAN ausgeschaltet wurde oder nicht ausgeschaltet bzw. geprüft werden konnte.</string>
-    <string name="service_notification_title">Überwacht WLAN-Verbindungen</string>
-    <string name="event_notification_success">WLAN ausgeschaltet – verbunden mit „%1$s“.</string>
-    <string name="event_notification_failed">WLAN konnte für „%1$s“ nicht ausgeschaltet werden.</string>
-    <string name="event_notification_unreadable">WLAN-Name nicht lesbar, die Überwachung wirkt nicht. Tippen, um die Einrichtung abzuschließen.</string>
+    <string name="channel_service_name">Background service</string>
+    <string name="channel_service_desc">Silent notification required by Android while reliable mode is on.</string>
+    <string name="channel_events_name">Switch-off notices</string>
+    <string name="channel_events_desc">Shown when Wi-Fi was turned off or could not be turned off or checked.</string>
+    <string name="service_notification_title">Watching Wi-Fi connections</string>
+    <string name="event_notification_success">Wi-Fi turned off – connected to “%1$s”.</string>
+    <string name="event_notification_failed">Could not turn off Wi-Fi for “%1$s”.</string>
+    <string name="event_notification_unreadable">Can’t read the Wi-Fi name, so the guard can’t act. Tap to finish setup.</string>
 </resources>
