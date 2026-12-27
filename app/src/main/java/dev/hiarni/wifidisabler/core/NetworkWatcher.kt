@@ -28,6 +28,13 @@ object NetworkWatcher {
 
     /** Mobile data had already taken over at the last look, with Wi-Fi still connected. */
     const val EXTRA_WEAK = "weak"
+
+    /** Like [EXTRA_WEAK] for [watchMobile]: only a report before this time (elapsedRealtime) means "still weak". */
+    const val EXTRA_WEAK_UNTIL = "weakUntil"
+    private const val WEAK_REPORT_MS = 10_000L
+
+    /** The alarm is only a fallback and sets no further one, otherwise it would repeat forever. */
+    const val EXTRA_LAST = "last"
     private const val REQUEST_CODE = 1
 
     /** Covers a slow or killed receiver: its time limit plus the 5 s until Android drops the registration. */
@@ -78,20 +85,21 @@ object NetworkWatcher {
      * @param handled networks already dealt with; only another one is worth a new report.
      * @param wake without it, Android may hold the alarm back for an hour or more while the screen is off.
      */
-    fun scheduleRearm(context: Context, handled: Set<Long>, delayMs: Long, wake: Boolean, weak: Boolean) {
+    fun scheduleRearm(context: Context, handled: Set<Long>, delayMs: Long, wake: Boolean, weak: Boolean, last: Boolean) {
         val app = context.applicationContext
-        val pi = rearmIntent(app, PendingIntent.FLAG_UPDATE_CURRENT, handled, weak) ?: return
+        val pi = rearmIntent(app, PendingIntent.FLAG_UPDATE_CURRENT, handled, weak, last) ?: return
         val type = if (wake) AlarmManager.ELAPSED_REALTIME_WAKEUP else AlarmManager.ELAPSED_REALTIME
         app.getSystemService(AlarmManager::class.java)?.set(type, SystemClock.elapsedRealtime() + delayMs, pi)
     }
 
     private fun rearmIntent(
         context: Context, flags: Int, handled: Set<Long> = emptySet(), weak: Boolean = false,
+        last: Boolean = false,
     ): PendingIntent? =
         PendingIntent.getBroadcast(
             context, REQUEST_CODE,
             Intent(context, NetworkEventReceiver::class.java).setAction(ACTION_REARM)
-                .putExtra(EXTRA_HANDLED, handled.toLongArray()).putExtra(EXTRA_WEAK, weak),
+                .putExtra(EXTRA_HANDLED, handled.toLongArray()).putExtra(EXTRA_WEAK, weak).putExtra(EXTRA_LAST, last),
             flags or PendingIntent.FLAG_IMMUTABLE,
         )
 
@@ -104,7 +112,8 @@ object NetworkWatcher {
             .addCapability(NetworkCapabilities.NET_CAPABILITY_FOREGROUND)
             .build()
         val intent = Intent(app, NetworkEventReceiver::class.java).setAction(ACTION_MOBILE_AVAILABLE)
-            .putExtra(EXTRA_HANDLED, handled.toLongArray()).putExtra(EXTRA_WEAK, weak)
+            .putExtra(EXTRA_HANDLED, handled.toLongArray())
+            .putExtra(EXTRA_WEAK_UNTIL, if (weak) SystemClock.elapsedRealtime() + WEAK_REPORT_MS else 0L)
         val pi = PendingIntent.getBroadcast(app, REQUEST_CODE, intent, PendingIntent.FLAG_UPDATE_CURRENT or mutableFlag())
         runCatching { app.getSystemService(ConnectivityManager::class.java)?.registerNetworkCallback(request, pi) }
     }

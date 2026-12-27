@@ -1,6 +1,7 @@
 package dev.hiarni.wifidisabler
 
 import android.app.AlarmManager
+import android.content.ContextWrapper
 import android.content.Intent
 import android.net.ConnectivityManager
 import android.net.Network
@@ -20,6 +21,7 @@ import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.withTimeoutOrNull
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -31,6 +33,8 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowNetwork
 import org.robolectric.shadows.ShadowNetworkCapabilities
+import org.robolectric.shadows.ShadowSystemClock
+import java.time.Duration
 
 /** Android drops the registration after its first report; without re-arming, the guard would work only once. */
 @Suppress("DEPRECATION")
@@ -93,6 +97,10 @@ class RearmTest {
         shadowOf(cm).removeNetwork(home)
         fireRearm()
         assertTrue(registered)
+        // One fallback in case the new registration was dropped, then silence.
+        fireRearm()
+        assertTrue(registered)
+        assertTrue(alarms.scheduledAlarms.isEmpty())
     }
 
     @Test fun `waits while the same network stays, then catches a direct switch`() {
@@ -185,6 +193,48 @@ class RearmTest {
             withTimeoutOrNull(500) { NetworkEventReceiver().handle(app, Intent(NetworkWatcher.ACTION_WIFI_AVAILABLE)) }
         }
         assertEquals(1, alarms.scheduledAlarms.size)
+    }
+
+    @Test fun `a late alarm of the old network does not leave the watch dead`() {
+        val home = connect(101)
+        report()
+        fireRearm()
+        val late = Intent(shadowOf(alarms.scheduledAlarms.single().operation).savedIntent)
+        shadowOf(cm).removeNetwork(home)
+        receive(mobileReport())
+        val car = connect(102)
+        receive(Intent(NetworkWatcher.ACTION_WIFI_AVAILABLE))
+        shadowOf(cm).removeNetwork(car)
+        receive(late)
+        // The system now drops the registration made too soon after the report.
+        registrations(NetworkWatcher.ACTION_WIFI_AVAILABLE).forEach { cm.unregisterNetworkCallback(it) }
+        fireRearm()
+        assertTrue(registered)
+    }
+
+    @Test fun `Wi-Fi that recovered is checked soon again when mobile data takes over later`() {
+        connect(101)
+        report()
+        fireRearm()
+        receive(mobileReport())
+        fireRearm()
+        ShadowSystemClock.advanceBy(Duration.ofMinutes(10))
+        receive(mobileReport())
+        assertEquals(NetworkWatcher.SETTLE_MS, nextDelay())
+    }
+
+    @Test fun `a check killed on the way leaves an alarm behind`() {
+        connect(101)
+        report()
+        val intent = shadowOf(alarms.scheduledAlarms.single().operation).savedIntent
+        alarms.nextScheduledAlarm
+        val dying = object : ContextWrapper(app) {
+            override fun getApplicationContext() = this
+            override fun getSystemService(name: String): Any? =
+                if (name == WIFI_SERVICE) error("killed") else super.getSystemService(name)
+        }
+        assertThrows(IllegalStateException::class.java) { runBlocking { NetworkEventReceiver().handle(dying, intent) } }
+        assertEquals(NetworkWatcher.REARM_FALLBACK_MS, nextDelay())
     }
 
     @Test fun `a reboot registers again`() {

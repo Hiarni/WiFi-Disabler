@@ -77,8 +77,12 @@ object Guard {
     /**
      * @param mobile mobile data has just taken over; `false` for the alarm.
      * @param weak see [NetworkWatcher.EXTRA_WEAK]
+     * @param last see [NetworkWatcher.EXTRA_LAST]
      */
-    suspend fun rearm(context: Context, handled: Set<Long>, mobile: Boolean, weak: Boolean) {
+    suspend fun rearm(context: Context, handled: Set<Long>, mobile: Boolean, weak: Boolean, last: Boolean) {
+        // The alarm that led here is used up. If the app is killed now, or the system drops the new
+        // registration, this one repairs it; it runs once and is never cancelled, so it cannot hit a newer alarm.
+        if (!mobile && !last) rearmLater(context, handled, NetworkWatcher.REARM_FALLBACK_MS, weak = weak, last = true)
         // Any difference counts: with two networks at once, only the name of the main one was read.
         if (handled.isEmpty() || WifiReader.wifiNetworks(context) != handled) return sync(context)
 
@@ -97,10 +101,11 @@ object Guard {
 
     private suspend fun rearmLater(
         context: Context, handled: Set<Long>, delayMs: Long, wake: Boolean = true, weak: Boolean = false,
+        last: Boolean = false,
     ) = syncLock.withLock {
         if (!SettingsRepository.get(context).snapshot().isActive) return@withLock
         // Without waking, the watch below decides: if it stays silent, Wi-Fi is no longer weak.
-        NetworkWatcher.scheduleRearm(context, handled, delayMs, wake, weak && wake)
+        NetworkWatcher.scheduleRearm(context, handled, delayMs, wake, weak && wake, last)
         if (!wake) NetworkWatcher.watchMobile(context, handled, weak)
     }
 
