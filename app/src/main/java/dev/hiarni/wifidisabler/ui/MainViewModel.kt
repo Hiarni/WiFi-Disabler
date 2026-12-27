@@ -74,6 +74,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             repeat(SSID_RETRIES) {
                 val ssid = WifiReader.currentSsid(app)
                 currentSsid.value = ssid
+                // Connected before the setup was finished: nothing else would report this network again.
+                if (Ssid.isBlocked(ssid, repo.snapshot().blocked)) {
+                    getApplication<WifiDisablerApp>().appScope.launch { Guard.onWifiAvailable(app) }
+                }
                 if (ssid != null || !WifiReader.isWifiConnected(app)) return@launch
                 delay(SSID_RETRY_DELAY_MS)
             }

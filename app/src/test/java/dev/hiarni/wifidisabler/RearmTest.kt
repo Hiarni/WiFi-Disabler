@@ -1,10 +1,10 @@
 package dev.hiarni.wifidisabler
 
 import android.app.AlarmManager
+import android.content.Intent
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
-import android.content.Intent
 import dev.hiarni.wifidisabler.core.Guard
 import dev.hiarni.wifidisabler.core.NetworkWatcher
 import dev.hiarni.wifidisabler.core.WifiReader

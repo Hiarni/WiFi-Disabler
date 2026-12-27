@@ -15,6 +15,7 @@ object Notifier {
     const val CHANNEL_EVENTS = "guard_events"
     const val ID_SERVICE = 1
     private const val ID_EVENT = 2
+    private const val ID_UNREADABLE = 3
 
     private fun manager(context: Context) = context.getSystemService(NotificationManager::class.java)
 
@@ -74,9 +75,14 @@ object Notifier {
     )
 
     /** Wi-Fi is connected but its name stays hidden (location access or location off) – the guard is blind. */
-    fun showUnreadable(context: Context) = show(context, context.getString(R.string.event_notification_unreadable))
+    fun showUnreadable(context: Context) =
+        show(context, context.getString(R.string.event_notification_unreadable), ID_UNREADABLE)
 
-    private fun show(context: Context, text: String) {
+    fun clearUnreadable(context: Context) {
+        manager(context)?.cancel(ID_UNREADABLE)
+    }
+
+    private fun show(context: Context, text: String, id: Int = ID_EVENT) {
         ensureEventChannel(context)
         val notification = Notification.Builder(context, CHANNEL_EVENTS)
             .setSmallIcon(R.drawable.ic_tile)
@@ -85,6 +91,6 @@ object Notifier {
             .setContentIntent(openAppIntent(context))
             .setAutoCancel(true)
             .build()
-        runCatching { manager(context)?.notify(ID_EVENT, notification) }
+        runCatching { manager(context)?.notify(id, notification) }
     }
 }

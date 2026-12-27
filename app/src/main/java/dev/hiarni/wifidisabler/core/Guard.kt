@@ -23,8 +23,7 @@ object Guard {
         read: (Context) -> String? = WifiReader::currentSsid,
     ) = eventLock.withLock {
         val repo = SettingsRepository.get(context)
-        val settings = repo.snapshot()
-        if (!settings.isActive) return@withLock
+        if (!repo.snapshot().isActive) return@withLock
 
         val name = readSsid(context, read)
         if (name == null) {
@@ -32,7 +31,10 @@ object Guard {
             if (WifiReader.isWifiConnected(context)) Notifier.showUnreadable(context)
             return@withLock
         }
-        if (!Ssid.isBlocked(name, settings.blocked)) return@withLock
+        Notifier.clearUnreadable(context)
+        // Read only now: the list may have changed or been paused while waiting for the name.
+        val settings = repo.snapshot()
+        if (!settings.isActive || !Ssid.isBlocked(name, settings.blocked)) return@withLock
         // Already switched off by a previous report – nothing to do, nothing to log.
         if (!WifiReader.isWifiEnabled(context)) return@withLock
 

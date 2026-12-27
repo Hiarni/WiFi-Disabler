@@ -51,6 +51,13 @@ class GuardDecisionTest {
         assertEquals(0, switchOffs)
     }
 
+    @Test fun `a pause while the name is still being read counts`() {
+        runBlocking {
+            Guard.onWifiAvailable(app, fakeSwitch) { runBlocking { repo.setEnabled(false) }; "Car Hotspot" }
+        }
+        assertEquals(0, switchOffs)
+    }
+
     @Test fun `an unreadable name while connected is reported`() {
         val cm = app.getSystemService(ConnectivityManager::class.java)
         val caps = ShadowNetworkCapabilities.newInstance()
@@ -59,6 +66,10 @@ class GuardDecisionTest {
 
         connected(null)
         assertEquals(0, switchOffs)
-        assertEquals(1, shadowOf(app.getSystemService(NotificationManager::class.java)).allNotifications.size)
+        val notifications = shadowOf(app.getSystemService(NotificationManager::class.java))
+        assertEquals(1, notifications.allNotifications.size)
+
+        connected("Home")
+        assertEquals("the notice goes once a name is readable", 0, notifications.allNotifications.size)
     }
 }
