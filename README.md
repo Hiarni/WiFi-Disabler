@@ -34,7 +34,7 @@
 3. **Standort › Immer zulassen** und Standort eingeschaltet lassen, sonst verrät Android keine WLAN-Namen.
 4. **Benachrichtigungen erlauben** (ab Android 13), sonst bleiben Fehlermeldungen unsichtbar.
 
-Die App zeigt nur Schritte, die noch fehlen, und muss nicht laufen: Android weckt sie bei jeder WLAN-Verbindung.
+Die App zeigt nur Schritte, die noch fehlen, und muss nicht laufen: Android weckt sie, wenn sich das Gerät mit einem WLAN verbindet.
 
 > **Update von 1.1.x:** neuer Signierschlüssel. Die alte Version einmal deinstallieren und die Netzwerke neu eintragen.
 
@@ -53,7 +53,7 @@ Die App zeigt nur Schritte, die noch fehlen, und muss nicht laufen: Android weck
 
 - **Ziel Android 9:** Seit Android 10 dürfen nur Apps mit Ziel API 28 WLAN per `setWifiEnabled()` ausschalten, sonst bräuchte es Root oder Shizuku. Das klappt ab Android 8 ohne Root, schließt aber Google Play aus.
 - **Erst nach dem Verbinden:** WLAN geht aus, sobald die Verbindung steht. Ein paar Sekunden Datenverkehr sind möglich, danach bleibt es aus.
-- **Direkter Wechsel von einem WLAN ins nächste:** Android meldet Verbindungen nur, wenn die App sich nach dem letzten WLAN neu anmelden konnte. Das geht ab Android 9 sofort, sobald mobile Daten übernehmen, sonst etwa jede Minute, aber nur bei eingeschaltetem Bildschirm. Ohne mobile Daten oder mit Akku-Einschränkungen kann das Abschalten daher deutlich später kommen. Im zuverlässigen Modus geht es immer sofort.
+- **Direkter Wechsel von einem WLAN ins nächste:** Android meldet Verbindungen nur, wenn die App sich nach dem letzten WLAN neu anmelden konnte. Das geht ab Android 9 meist sofort, sobald mobile Daten übernehmen, sonst etwa jede Minute, aber nur bei eingeschaltetem Bildschirm. Ohne mobile Daten oder mit Akku-Einschränkungen kann das Abschalten daher deutlich später kommen. Im zuverlässigen Modus geht es immer sofort.
 - **Nur am Namen:** Jedes Netz mit derselben SSID löst aus.
 - **Akku und Autostart:** Die App zeigt diese Schritte an, solange sie fehlen (Autostart nur auf Geräten mit eigener Sperre, etwa Xiaomi, Huawei, Oppo oder Vivo). Beendet das System die App trotzdem, hilft der zuverlässige Modus; mehr auf [dontkillmyapp.com](https://dontkillmyapp.com).
 - **Beenden erzwingen** und Aufräum-Apps stoppen die App bis zum nächsten Öffnen. Abhilfe: die App in der Übersicht der letzten Apps sperren oder im Reinigungs-Tool ausnehmen. *Speicher löschen* entfernt auch die Netzwerkliste.

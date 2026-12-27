@@ -10,6 +10,28 @@
 
 </div>
 
+## 1.2.1
+
+- **Wi-Fi now goes off on every connection to a listed network.** Until now the app often reacted only to the first one and then stopped. Also with the phone in your pocket; without mobile data it can come later, in reliable mode it always happens at once
+- On phones set to neither German nor English, the app appears in English
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/WiFi-Disabler@main/docs/badges/fix-en-7.svg" alt="7 bug fixes – Show list"></picture></summary>
+
+<br>
+
+| Area | What is better now |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Detection-3B82F6?style=flat-square" alt="Detection"></picture> | Pausing also counts while the app is still reading the network name |
+| <picture><img src="https://img.shields.io/badge/Setup-F59E0B?style=flat-square" alt="Setup"></picture> | If you are already on a listed network during setup, Wi-Fi goes off once location access is granted |
+| <picture><img src="https://img.shields.io/badge/Setup-F59E0B?style=flat-square" alt="Setup"></picture> | The notice about an unreadable Wi-Fi name goes away once the name can be read |
+| <picture><img src="https://img.shields.io/badge/Tile-14B8A6?style=flat-square" alt="Tile"></picture> | Two quick taps on the tile toggle twice |
+| <picture><img src="https://img.shields.io/badge/Reliable_mode-10B981?style=flat-square" alt="Reliable mode"></picture> | The text in the app now says that this mode always reacts at once |
+| <picture><img src="https://img.shields.io/badge/Log-8B5CF6?style=flat-square" alt="Log"></picture> | A switch-off that keeps failing is logged only once |
+| <picture><img src="https://img.shields.io/badge/Minor-64748B?style=flat-square" alt="Minor"></picture> | No more crash when storage is full |
+
+</details>
+
 ## 1.2.0
 
 - **New signing key:** uninstall the old version once and add your networks again

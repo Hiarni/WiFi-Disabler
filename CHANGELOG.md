@@ -10,6 +10,28 @@
 
 </div>
 
+## 1.2.1
+
+- **WLAN geht jetzt bei jeder Verbindung mit einem Netz aus der Liste aus.** Bisher reagierte die App oft nur auf die erste und danach nicht mehr. Auch wenn das Handy in der Tasche steckt; ohne mobile Daten kann es später kommen, im zuverlässigen Modus geht es immer sofort
+- Auf Handys, die weder Deutsch noch Englisch eingestellt haben, erscheint die App auf Englisch
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/WiFi-Disabler@main/docs/badges/fix-de-7.svg" alt="7 Fehlerbehebungen – Liste anzeigen"></picture></summary>
+
+<br>
+
+| Bereich | Was jetzt besser ist |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Erkennung-3B82F6?style=flat-square" alt="Erkennung"></picture> | Pausieren zählt auch, während die App den Netznamen noch liest |
+| <picture><img src="https://img.shields.io/badge/Einrichtung-F59E0B?style=flat-square" alt="Einrichtung"></picture> | Bist du beim Einrichten schon mit einem Netz aus der Liste verbunden, geht WLAN nach dem Freigeben des Standorts aus |
+| <picture><img src="https://img.shields.io/badge/Einrichtung-F59E0B?style=flat-square" alt="Einrichtung"></picture> | Der Hinweis auf einen nicht lesbaren WLAN-Namen verschwindet, sobald der Name lesbar ist |
+| <picture><img src="https://img.shields.io/badge/Kachel-14B8A6?style=flat-square" alt="Kachel"></picture> | Zwei schnelle Tipps auf die Kachel schalten zweimal um |
+| <picture><img src="https://img.shields.io/badge/Zuverl%C3%A4ssiger_Modus-10B981?style=flat-square" alt="Zuverlässiger Modus"></picture> | Der Text in der App sagt jetzt, dass dieser Modus immer sofort reagiert |
+| <picture><img src="https://img.shields.io/badge/Protokoll-8B5CF6?style=flat-square" alt="Protokoll"></picture> | Eine Abschaltung, die immer wieder scheitert, steht nur einmal im Protokoll |
+| <picture><img src="https://img.shields.io/badge/Kleinigkeiten-64748B?style=flat-square" alt="Kleinigkeiten"></picture> | Kein Absturz mehr bei vollem Speicher |
+
+</details>
+
 ## 1.2.0
 
 - **Neuer Signierschlüssel:** alte Version einmal deinstallieren und die Netzwerke neu eintragen

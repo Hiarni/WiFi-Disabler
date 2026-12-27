@@ -34,7 +34,7 @@
 3. **Location › Allow all the time** and keep location on, otherwise Android hides Wi-Fi names.
 4. **Allow notifications** (Android 13+), otherwise error reports stay invisible.
 
-The app only shows steps that are still missing and doesn't have to keep running: Android wakes it on every Wi-Fi connection.
+The app only shows steps that are still missing and doesn't have to keep running: Android wakes it when the device connects to a Wi-Fi network.
 
 > **Updating from 1.1.x:** new signing key. Uninstall the old version once and add your networks again.
 
@@ -53,7 +53,7 @@ The app only shows steps that are still missing and doesn't have to keep running
 
 - **Targets Android 9:** since Android 10 only apps targeting API 28 may switch Wi-Fi off via `setWifiEnabled()`, otherwise it takes root or Shizuku. That works from Android 8 without root, but rules out Google Play.
 - **Only after connecting:** Wi-Fi goes off once the connection exists. A few seconds of traffic are possible, then it stays off.
-- **Switching directly from one Wi-Fi to the next:** Android only reports connections if the app could sign up again after the last Wi-Fi. From Android 9 this happens at once when mobile data takes over, otherwise about every minute, but only while the screen is on. Without mobile data or with battery restrictions, switching off can therefore come much later. In reliable mode it always happens at once.
+- **Switching directly from one Wi-Fi to the next:** Android only reports connections if the app could sign up again after the last Wi-Fi. From Android 9 this usually happens at once when mobile data takes over, otherwise about every minute, but only while the screen is on. Without mobile data or with battery restrictions, switching off can therefore come much later. In reliable mode it always happens at once.
 - **By name only:** any network with the same SSID triggers.
 - **Battery and autostart:** the app shows these steps while they are missing (autostart only on devices with their own block, such as Xiaomi, Huawei, Oppo or Vivo). If the system still stops the app, reliable mode helps; more on [dontkillmyapp.com](https://dontkillmyapp.com).
 - **Force stop** and cleaner apps stop the app until you open it again. Fix: lock the app in the recent apps overview or exclude it in the cleaner. *Clear storage* also deletes the network list.

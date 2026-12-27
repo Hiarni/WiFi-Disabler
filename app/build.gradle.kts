@@ -16,8 +16,8 @@ android {
         // Kept at 28 on purpose: since Android 10 setWifiEnabled() only works for apps targeting API 28 or lower.
         //noinspection ExpiredTargetSdkVersion,OldTargetApi
         targetSdk = 28
-        versionCode = 5
-        versionName = "1.2.0"
+        versionCode = 6
+        versionName = "1.2.1"
     }
 
     // Release key comes from GitHub secrets; without SIGNING_KEYSTORE the release APK stays unsigned.
