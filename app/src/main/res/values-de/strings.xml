@@ -41,7 +41,7 @@
 
     <string name="options_title">Optionen</string>
     <string name="option_reliable_title">Zuverlässiger Modus</string>
-    <string name="option_reliable_desc">Hält einen stillen Hintergrunddienst aktiv. Nur nötig, wenn das System die App beendet.</string>
+    <string name="option_reliable_desc">Hält einen stillen Hintergrunddienst aktiv. Reagiert immer sofort und hilft, wenn das System die App beendet.</string>
     <string name="option_reliable_hide_notification">Benachrichtigung ausblenden</string>
     <string name="option_notify_title">Beim Abschalten benachrichtigen</string>
     <string name="option_notify_desc">Zeigt eine stille Benachrichtigung, wenn WLAN ausgeschaltet wurde. Fehler werden immer gemeldet.</string>
