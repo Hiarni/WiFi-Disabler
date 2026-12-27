@@ -1,8 +1,10 @@
 package dev.hiarni.wifidisabler.data
 
 import android.content.Context
+import android.util.Log
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
+import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
@@ -14,6 +16,7 @@ import dev.hiarni.wifidisabler.core.GuardEvent
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import java.io.IOException
 
 data class Settings(
     val enabled: Boolean = true,
@@ -33,8 +36,7 @@ private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(
     corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
 )
 
-class SettingsRepository(context: Context) {
-    private val store = context.applicationContext.dataStore
+class SettingsRepository internal constructor(private val store: DataStore<Preferences>) {
 
     private object Keys {
         val enabled = booleanPreferencesKey("enabled")
@@ -58,34 +60,44 @@ class SettingsRepository(context: Context) {
 
     suspend fun snapshot(): Settings = settings.first()
 
-    suspend fun setEnabled(value: Boolean) = store.edit { it[Keys.enabled] = value }
-    suspend fun setReliableMode(value: Boolean) = store.edit { it[Keys.reliable] = value }
-    suspend fun setNotifyOnDisable(value: Boolean) = store.edit { it[Keys.notify] = value }
-    suspend fun dismissReliabilityHint() = store.edit { it[Keys.hintDismissed] = true }
+    /** Storage full: the change is lost, but neither the app nor the guard may crash over it. */
+    private suspend fun edit(change: (MutablePreferences) -> Unit) {
+        try {
+            store.edit { change(it) }
+        } catch (e: IOException) {
+            Log.w("SettingsRepository", "Settings not saved", e)
+        }
+    }
+
+    suspend fun setEnabled(value: Boolean) = edit { it[Keys.enabled] = value }
+    suspend fun toggleEnabled() = edit { it[Keys.enabled] = !(it[Keys.enabled] ?: true) }
+    suspend fun setReliableMode(value: Boolean) = edit { it[Keys.reliable] = value }
+    suspend fun setNotifyOnDisable(value: Boolean) = edit { it[Keys.notify] = value }
+    suspend fun dismissReliabilityHint() = edit { it[Keys.hintDismissed] = true }
 
     /** The first network starts the guard: an empty list has nothing to pause, so a leftover pause is dropped. */
-    suspend fun addBlocked(ssid: String) = store.edit {
+    suspend fun addBlocked(ssid: String) = edit {
         val current = it[Keys.blocked] ?: emptySet()
         if (current.isEmpty()) it[Keys.enabled] = true
         it[Keys.blocked] = current + ssid
     }
 
-    suspend fun removeBlocked(ssid: String) = store.edit {
+    suspend fun removeBlocked(ssid: String) = edit {
         it[Keys.blocked] = (it[Keys.blocked] ?: emptySet()) - ssid
     }
 
-    suspend fun addEvent(event: GuardEvent) = store.edit {
+    suspend fun addEvent(event: GuardEvent) = edit {
         it[Keys.events] = GuardEvent.encode(GuardEvent.prepend(event, GuardEvent.decode(it[Keys.events])))
     }
 
-    suspend fun clearEvents() = store.edit { it.remove(Keys.events) }
+    suspend fun clearEvents() = edit { it.remove(Keys.events) }
 
     companion object {
         @Volatile private var instance: SettingsRepository? = null
 
         fun get(context: Context): SettingsRepository =
             instance ?: synchronized(this) {
-                instance ?: SettingsRepository(context).also { instance = it }
+                instance ?: SettingsRepository(context.applicationContext.dataStore).also { instance = it }
             }
     }
 }

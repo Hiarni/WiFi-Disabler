@@ -38,7 +38,7 @@ class GuardTileService : TileService() {
                 }
                 return@launch
             }
-            repo.setEnabled(!repo.snapshot().enabled)
+            repo.toggleEnabled()
             Guard.sync(this@GuardTileService)
             render(repo.snapshot())
         }
