@@ -32,9 +32,9 @@
 1. [APK laden](../../releases/latest) und installieren. Warnt Play Protect vor einer älteren Android-Version: *Trotzdem installieren* (siehe [Was geht, was nicht](#was-geht-was-nicht)).
 2. **Netz hinzufügen:** während der Verbindung *„…“ hinzufügen* tippen oder den Namen (SSID) eintippen.
 3. **Standort › Immer zulassen** und Standort eingeschaltet lassen, sonst verrät Android keine WLAN-Namen.
-4. **Benachrichtigungen erlauben** (ab Android 13), sonst bleiben Fehlermeldungen unsichtbar.
+4. **Benachrichtigungen erlauben**, wenn Android danach fragt (ab Android 13), sonst bleiben Fehlermeldungen unsichtbar.
 
-Die App zeigt nur Schritte, die noch fehlen, und muss nicht laufen: Android weckt sie, wenn sich das Gerät mit einem WLAN verbindet.
+Die App zeigt die Standort-Schritte, bis beide erledigt sind. Sie muss nicht laufen: Android weckt sie, wenn sich das Gerät mit einem WLAN verbindet.
 
 > **Update von 1.1.x:** neuer Signierschlüssel. Die alte Version einmal deinstallieren und die Netzwerke neu eintragen.
 
@@ -46,23 +46,23 @@ Die App zeigt nur Schritte, die noch fehlen, und muss nicht laufen: Android weck
 | **Pausieren** | Per Schalter in der App oder per Kachel in den Schnelleinstellungen |
 | **Hinweise** | Meldet immer, wenn WLAN nicht ausgeschaltet oder der Name nicht gelesen werden kann; auf Wunsch jede Abschaltung |
 | **Zuverlässiger Modus** | Optionaler stiller Hintergrunddienst: reagiert immer sofort und hilft auf Systemen, die Apps beenden |
-| **Protokoll** | Die letzten 20 Abschaltungen |
+| **Protokoll** | Die letzten 20 Abschaltungen mit Uhrzeit, auch fehlgeschlagene |
 | **Design** | Hell oder dunkel wie das System, ab Android 12 in den Farben des Hintergrundbilds |
 
 ## Was geht, was nicht
 
 - **Ziel Android 9:** Seit Android 10 dürfen nur Apps mit Ziel API 28 WLAN per `setWifiEnabled()` ausschalten, sonst bräuchte es Root oder Shizuku. Das klappt ab Android 8 ohne Root, schließt aber Google Play aus.
-- **Erst nach dem Verbinden:** WLAN geht aus, sobald die Verbindung steht. Ein paar Sekunden Datenverkehr sind möglich, danach bleibt es aus.
+- **Erst nach dem Verbinden:** WLAN geht aus, sobald die Verbindung steht. Ein paar Sekunden Datenverkehr sind möglich. Ab Android 9 kann das System WLAN später in der Nähe gespeicherter Netze selbst wieder einschalten; das lässt sich in den WLAN-Einstellungen abstellen.
 - **Direkter Wechsel von einem WLAN ins nächste:** Android meldet Verbindungen nur, wenn die App sich nach dem letzten WLAN neu anmelden konnte. Das geht ab Android 9 meist sofort, sobald mobile Daten übernehmen, sonst etwa jede Minute, aber nur bei eingeschaltetem Bildschirm. Ohne mobile Daten oder mit Akku-Einschränkungen kann das Abschalten daher deutlich später kommen. Im zuverlässigen Modus geht es immer sofort.
 - **Nur am Namen:** Jedes Netz mit derselben SSID löst aus.
-- **Akku und Autostart:** Die App zeigt diese Schritte an, solange sie fehlen (Autostart nur auf Geräten mit eigener Sperre, etwa Xiaomi, Huawei, Oppo oder Vivo). Beendet das System die App trotzdem, hilft der zuverlässige Modus; mehr auf [dontkillmyapp.com](https://dontkillmyapp.com).
+- **Akku und Autostart:** Die App zeigt diese Schritte an, bis du sie ausblendest: Akku nur, solange er eingeschränkt ist, Autostart nur auf Geräten mit eigener Sperre, etwa Xiaomi, Huawei, Oppo oder Vivo. Beendet das System die App trotzdem, hilft der zuverlässige Modus; mehr auf [dontkillmyapp.com](https://dontkillmyapp.com).
 - **Beenden erzwingen** und Aufräum-Apps stoppen die App bis zum nächsten Öffnen. Abhilfe: die App in der Übersicht der letzten Apps sperren oder im Reinigungs-Tool ausnehmen. *Speicher löschen* entfernt auch die Netzwerkliste.
 - **Nie wieder verbinden** geht auch ohne App: das Netz in den WLAN-Einstellungen entfernen.
 
 ## Darauf ist Verlass
 
 - Schaltet WLAN nur aus, nie ein, und nur bei Netzen aus deiner Liste.
-- Nach Neustart und Update von selbst wieder aktiv, ohne Dauerbenachrichtigung.
+- Nach Neustart und Update von selbst wieder aktiv. Eine Dauerbenachrichtigung gibt es nur im zuverlässigen Modus, und sie lässt sich ausblenden.
 - Der Standort dient nur zum Lesen des WLAN-Namens; eine Position wird nie abgefragt.
 - Kein Konto, keine Werbung, kein Tracking. Keine Internet-Berechtigung: Die App spricht mit keinem Server, alles bleibt auf dem Gerät (und in der Android-Gerätesicherung, falls aktiv).
 
