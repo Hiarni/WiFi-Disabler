@@ -21,16 +21,17 @@
 
 <table>
 <tr>
-<td width="33%"><img src="docs/en/start.png" alt="Home"></td>
-<td width="33%"><img src="docs/en/dark.png" alt="Dark theme"></td>
-<td width="33%"><img src="docs/en/setup.png" alt="Setup"></td>
+<td width="25%"><img src="docs/en/start.png" alt="Home"></td>
+<td width="25%"><img src="docs/en/dark.png" alt="Reliable mode and log in the dark theme"></td>
+<td width="25%"><img src="docs/en/setup.png" alt="Setup"></td>
+<td width="25%"><img src="docs/en/reliability.png" alt="Battery and autostart steps"></td>
 </tr>
 </table>
 
 ## Quick start
 
 1. [Download the APK](../../releases/latest) and install it. If Play Protect warns about an older Android version, choose *Install anyway* (see [What works, what doesn't](#what-works-what-doesnt)).
-2. **Add a network:** tap *Add “…”* while connected, or type its name (SSID).
+2. **Add a network:** tap *Add “…”* while connected, or type its name (SSID). If the device is connected to it right now, Wi-Fi goes off as soon as location is allowed.
 3. **Location › Allow all the time** and keep location on, otherwise Android hides Wi-Fi names.
 4. **Allow notifications** when Android asks (Android 13+), otherwise error reports stay invisible.
 
@@ -42,12 +43,13 @@ The app shows the location steps until both are done. It doesn't have to keep ru
 
 | Area | What it does |
 |---|---|
-| **Network list** | Add the current network with one tap or type an SSID, also car hotspots without internet |
-| **Pause** | With a switch in the app or the Quick Settings tile |
-| **Notices** | Always reports when Wi-Fi can't be switched off or the name can't be read; optionally every switch-off |
-| **Reliable mode** | Optional silent background service: always reacts at once and helps on systems that stop apps |
-| **Log** | The last 20 switch-offs with time, including failed ones |
+| **Network list** | Add the current network with one tap or type an SSID, also car hotspots without internet; the bin removes it again |
+| **Pause** | With a switch in the app or the Quick Settings tile; on Android 10+ it also shows the number of networks or “Paused” |
+| **Notices** | Always reports when Wi-Fi can't be switched off or the name can't be read; optionally every switch-off, always without sound |
+| **Reliable mode** | Optional silent background service: always reacts at once and helps on systems that stop apps. *Hide notification* below it opens the matching setting |
+| **Log** | The last 20 switch-offs with time, including failed ones; *Clear* deletes them |
 | **Design** | Light or dark following the system, on Android 12+ in your wallpaper colours |
+| **Language** | English or German following the system, English for any other language; on Android 13+ you can also choose it for this app alone in the Android settings |
 
 ## What works, what doesn't
 
@@ -62,6 +64,7 @@ The app shows the location steps until both are done. It doesn't have to keep ru
 ## What you can rely on
 
 - Only ever switches Wi-Fi off, never on, and only for networks on your list.
+- Reacts to every connection to a network on your list, not just the first, even with the phone in your pocket. When it can come later is explained under [What works, what doesn't](#what-works-what-doesnt).
 - Active again on its own after a restart or update. Only reliable mode shows a permanent notification, and you can hide it.
 - Location is only used to read the Wi-Fi name; the app never requests a position.
 - No account, no ads, no tracking. No internet permission: the app talks to no server, everything stays on the device (and in Android's device backup, if enabled).

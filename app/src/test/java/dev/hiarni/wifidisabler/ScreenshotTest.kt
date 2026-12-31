@@ -1,7 +1,9 @@
 package dev.hiarni.wifidisabler
 
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performScrollToKey
 import com.github.takahirom.roborazzi.captureRoboImage
 import dev.hiarni.wifidisabler.core.GuardEvent
 import dev.hiarni.wifidisabler.core.SetupState
@@ -45,6 +47,25 @@ class ScreenshotTest {
         loaded = true,
     )
 
+    /** Options and log: reliable mode on, one switch-off failed. */
+    private val inUse = configured.copy(
+        settings = configured.settings.copy(
+            reliableMode = true,
+            notifyOnDisable = true,
+            events = listOf(
+                25 to "Car Hotspot", 190 to "Office-Guest", 1_480 to "Car Hotspot", 1_610 to "Hotel_Lobby",
+                1_700 to "Office-Guest", 2_950 to "Car Hotspot", 3_120 to "Office-Guest", 4_390 to "Car Hotspot",
+                4_560 to "Office-Guest", 5_830 to "Car Hotspot", 6_010 to "Office-Guest",
+            ).map { (minutes, ssid) -> GuardEvent(now - minutes * 60_000L, ssid, ssid != "Hotel_Lobby") },
+        ),
+    )
+
+    /** Battery restricted, on a device with its own autostart switch. */
+    private val restricted = configured.copy(
+        setup = configured.setup.copy(batteryUnrestricted = false),
+        hasAutostart = true,
+    )
+
     private val fresh = UiState(
         settings = Settings(),
         setup = SetupState(locationGranted = false, backgroundLocationGranted = false, locationServiceOn = true, batteryUnrestricted = false),
@@ -52,16 +73,19 @@ class ScreenshotTest {
         loaded = true,
     )
 
-    private fun shoot(dir: String, name: String, state: UiState, dark: Boolean = false) {
+    private fun shoot(dir: String, name: String, state: UiState, dark: Boolean = false, scrollTo: String? = null) {
         compose.setContent {
             WifiDisablerTheme(darkTheme = dark, dynamicColor = false) { MainScreen(state, MainActions()) }
         }
+        if (scrollTo != null) compose.onNode(hasScrollAction()).performScrollToKey(scrollTo)
         compose.onRoot().captureRoboImage("../docs/$dir$name.png")
     }
 
     @Test fun main_de() = shoot("", "start", configured)
 
-    @Test fun main_de_dark() = shoot("", "dunkel", configured, dark = true)
+    @Test fun options_de_dark() = shoot("", "dunkel", inUse, dark = true, scrollTo = "options")
+
+    @Test fun reliability_de() = shoot("", "zuverlaessigkeit", restricted)
 
     @Test fun setup_de() = shoot("", "einrichtung", fresh)
 
@@ -69,7 +93,10 @@ class ScreenshotTest {
     @Test fun main_en() = shoot("en/", "start", configured)
 
     @Config(qualifiers = "en-$PHONE")
-    @Test fun main_en_dark() = shoot("en/", "dark", configured, dark = true)
+    @Test fun options_en_dark() = shoot("en/", "dark", inUse, dark = true, scrollTo = "options")
+
+    @Config(qualifiers = "en-$PHONE")
+    @Test fun reliability_en() = shoot("en/", "reliability", restricted)
 
     @Config(qualifiers = "en-$PHONE")
     @Test fun setup_en() = shoot("en/", "setup", fresh)

@@ -21,16 +21,17 @@
 
 <table>
 <tr>
-<td width="33%"><img src="docs/start.png" alt="Startseite"></td>
-<td width="33%"><img src="docs/dunkel.png" alt="Dunkles Design"></td>
-<td width="33%"><img src="docs/einrichtung.png" alt="Einrichtung"></td>
+<td width="25%"><img src="docs/start.png" alt="Startseite"></td>
+<td width="25%"><img src="docs/dunkel.png" alt="Zuverlässiger Modus und Protokoll im dunklen Design"></td>
+<td width="25%"><img src="docs/einrichtung.png" alt="Einrichtung"></td>
+<td width="25%"><img src="docs/zuverlaessigkeit.png" alt="Schritte für Akku und Autostart"></td>
 </tr>
 </table>
 
 ## Schnellstart
 
 1. [APK laden](../../releases/latest) und installieren. Warnt Play Protect vor einer älteren Android-Version: *Trotzdem installieren* (siehe [Was geht, was nicht](#was-geht-was-nicht)).
-2. **Netz hinzufügen:** während der Verbindung *„…“ hinzufügen* tippen oder den Namen (SSID) eintippen.
+2. **Netz hinzufügen:** während der Verbindung *„…“ hinzufügen* tippen oder den Namen (SSID) eintippen. Ist das Gerät gerade damit verbunden, geht WLAN gleich aus, sobald der Standort freigegeben ist.
 3. **Standort › Immer zulassen** und Standort eingeschaltet lassen, sonst verrät Android keine WLAN-Namen.
 4. **Benachrichtigungen erlauben**, wenn Android danach fragt (ab Android 13), sonst bleiben Fehlermeldungen unsichtbar.
 
@@ -42,12 +43,13 @@ Die App zeigt die Standort-Schritte, bis beide erledigt sind. Sie muss nicht lau
 
 | Bereich | Was es tut |
 |---|---|
-| **Netzwerkliste** | Aktuelles Netz mit einem Tipp hinzufügen oder SSID eintippen, auch Auto-Hotspots ohne Internet |
-| **Pausieren** | Per Schalter in der App oder per Kachel in den Schnelleinstellungen |
-| **Hinweise** | Meldet immer, wenn WLAN nicht ausgeschaltet oder der Name nicht gelesen werden kann; auf Wunsch jede Abschaltung |
-| **Zuverlässiger Modus** | Optionaler stiller Hintergrunddienst: reagiert immer sofort und hilft auf Systemen, die Apps beenden |
-| **Protokoll** | Die letzten 20 Abschaltungen mit Uhrzeit, auch fehlgeschlagene |
+| **Netzwerkliste** | Aktuelles Netz mit einem Tipp hinzufügen oder SSID eintippen, auch Auto-Hotspots ohne Internet; der Papierkorb entfernt es wieder |
+| **Pausieren** | Per Schalter in der App oder per Kachel in den Schnelleinstellungen; ab Android 10 zeigt sie auch die Zahl der Netze oder „Pausiert“ |
+| **Hinweise** | Meldet immer, wenn WLAN nicht ausgeschaltet oder der Name nicht gelesen werden kann; auf Wunsch jede Abschaltung, immer ohne Ton |
+| **Zuverlässiger Modus** | Optionaler stiller Hintergrunddienst: reagiert immer sofort und hilft auf Systemen, die Apps beenden. *Benachrichtigung ausblenden* darunter führt zur passenden Einstellung |
+| **Protokoll** | Die letzten 20 Abschaltungen mit Uhrzeit, auch fehlgeschlagene; *Leeren* löscht sie |
 | **Design** | Hell oder dunkel wie das System, ab Android 12 in den Farben des Hintergrundbilds |
+| **Sprache** | Deutsch oder Englisch wie das System, bei jeder anderen Sprache Englisch; ab Android 13 auch nur für diese App in den Android-Einstellungen wählbar |
 
 ## Was geht, was nicht
 
@@ -62,6 +64,7 @@ Die App zeigt die Standort-Schritte, bis beide erledigt sind. Sie muss nicht lau
 ## Darauf ist Verlass
 
 - Schaltet WLAN nur aus, nie ein, und nur bei Netzen aus deiner Liste.
+- Reagiert auf jede Verbindung mit einem Netz aus der Liste, nicht nur auf die erste, auch mit dem Handy in der Tasche. Wann es später kommen kann, steht unter [Was geht, was nicht](#was-geht-was-nicht).
 - Nach Neustart und Update von selbst wieder aktiv. Eine Dauerbenachrichtigung gibt es nur im zuverlässigen Modus, und sie lässt sich ausblenden.
 - Der Standort dient nur zum Lesen des WLAN-Namens; eine Position wird nie abgefragt.
 - Kein Konto, keine Werbung, kein Tracking. Keine Internet-Berechtigung: Die App spricht mit keinem Server, alles bleibt auf dem Gerät (und in der Android-Gerätesicherung, falls aktiv).
